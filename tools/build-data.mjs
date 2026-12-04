@@ -157,6 +157,95 @@ const ROLE_RULES = [
   ["rifle", /rifleman|\brifle\b|soldier|trooper|infantry|militia|guerrilla|fighter|paratroop|grenzer|sch[üu]tze|partisan|insurgent|volunteer|conscript/i],
 ];
 
+/*
+ * Camo variants. Most mod factions ship the same squad several times over in different
+ * uniforms — CUP's Russian Army (Modern) is VKPO Summer/Desert/Winter, Ratnik
+ * Summer/Autumn/Winter and three Gorka recon colours — and nothing in the dump says so
+ * except the classname. Inferring one roster over the whole faction picks each role from
+ * whichever uniform has the shortest classname, which is how a squad came out half desert,
+ * half EMR.
+ *
+ * So the uniform is read from classname tokens (split on "_", matched exactly and
+ * case-sensitively — "des" is a camo, "Des" another faction's spelling of it, and both
+ * mean the same). A unit's variant is the labels of every token it carries, in classname
+ * order: CUP_O_RU_Soldier_SL_VDV_EMR is "VDV EMR". A unit with none is "Standard".
+ *
+ * `climate` drives the generator's "match the map" default and must be one of the
+ * WORLD_CLIMATE values below; null marks a token that names a uniform family (VKPO,
+ * Gorka, FROG) or a pattern that suits no one terrain (UCP, MTP, olive drab).
+ */
+const CAMO_TOKENS = [
+  [["Summer"], "Summer", "woodland"],
+  [["Autumn"], "Autumn", "woodland"],
+  [["WDL", "wdl", "Wdl"], "Woodland", "woodland"],
+  [["FST"], "Forest", "woodland"],
+  [["DPM"], "DPM", "woodland"],
+  [["EMR"], "EMR", "woodland"],
+  [["str"], "Strichtarn", "woodland"],
+  [["flk"], "Flecktarn", "woodland"],
+  [["moro"], "Moro", "woodland"],
+  [["m84"], "M/84", "woodland"],
+  [["Winter", "win"], "Winter", "winter"],
+  [["SNW"], "Snow", "winter"],
+  [["Desert", "desert", "des", "DES", "Des"], "Desert", "arid"],
+  [["DST"], "Desert", "arid"],
+  [["DDPM"], "DDPM", "arid"],
+  [["OCP"], "OCP", "arid"],
+  [["OEFCP"], "OEF-CP", "arid"],
+  [["lxWS"], "Sefrou-Ramal", "arid"],
+  [["tna"], "Tropic", "tropical"],
+  [["ghex"], "Green Hex", "tropical"],
+  [["urban", "Urban"], "Urban", "urban"],
+  [["VKPO"], "VKPO", null],
+  [["Ratnik"], "Ratnik", null],
+  [["Gorka"], "Gorka", null],
+  [["VDV"], "VDV", null],
+  [["MSV"], "MSV", null],
+  [["VSR93"], "VSR-93", null],
+  [["FROG"], "FROG", null],
+  [["militia"], "Militia", null],
+  [["Mech"], "Mechanized", null],
+  [["UCP"], "UCP", null],
+  [["MTP"], "MTP", null],
+  [["MNT"], "Mountain", null],
+  [["ols", "oli"], "Olive", null],
+  [["Brown"], "Brown", null],
+  [["Khaki"], "Khaki", null],
+  [["blk"], "Black", null],
+  [["smp"], "Field", null],
+];
+
+const CAMO_BY_TOKEN = new Map();
+for (const [tokens, label, climate] of CAMO_TOKENS) {
+  for (const t of tokens) CAMO_BY_TOKEN.set(t, { label, climate });
+}
+
+/*
+ * What the untokened "Standard" uniform actually is, where it is known. Without this the
+ * base variant has no climate and is never chosen by terrain, only as a fallback.
+ */
+const STANDARD_CAMO = {
+  CUP_O_RU: { label: "Flora", climate: "woodland" },
+  CUP_B_USMC: { label: "MARPAT Woodland", climate: "woodland" },
+};
+
+/*
+ * Climate per world, for "match the map". Anything unlisted is woodland. Mediterranean
+ * worlds match no camo on purpose — Altis suits neither woodland nor desert outright, so
+ * the faction's main uniform is the honest default there.
+ */
+const WORLD_CLIMATE = {
+  winter: ["gm_weferlingen_winter", "VTF_Lybor_Winter", "Chernarus_Winter", "ThirskW"],
+  arid: ["Takistan", "Zargabad", "cup_Zargabad_a3", "Mountains_ACR", "Shapur_BAF", "juju_sahatra", "fallujah", "swu_public_salman_map", "MCN_Aliabad",
+    "MCN_HazarKot", "tem_anizay", "lythium", "SefrouRamal", "tem_kujari"],
+  tropical: ["Tanoa", "vn_the_bra", "vn_khe_sanh", "cam_lao_nam", "dong_giang", "vnx_rssz"],
+  mediterranean: ["Altis", "Stratis", "Malden", "Abel", "Sara", "Sara_DBE1", "SaraLite", "Utes", "Porto"],
+};
+const CLIMATE_OF = new Map();
+for (const [climate, worlds] of Object.entries(WORLD_CLIMATE)) {
+  for (const w of worlds) CLIMATE_OF.set(w, climate);
+}
+
 /* Non-combat and specialist entries that must never fill a line role. */
 const ROLE_EXCLUDE = /pilot|helicopter|crew(man)?\b|driver|diver|unarmed|survivor|\bUAV\b|hostage|prisoner|journalist|protagonist|\(story|bagged|\bdead\b|static|virtual|spectator|mortar|artillery|ammo\s*bearer|asst\.|assist|spotter|radio|\bRTO\b/i;
 
@@ -232,7 +321,13 @@ function buildWorlds() {
         Math.round(l.radiusA || 0)];
     }).sort((a, b) => a[0].localeCompare(b[0], "en") || a[2] - b[2] || a[3] - b[3]);
 
-    out.push({ w: world.worldName, d: fixEncoding(world.displayName), g: world.group, s: size, l: locs });
+    out.push({ w: world.worldName, d: fixEncoding(world.displayName), g: world.group, s: size,
+      z: CLIMATE_OF.get(world.worldName) || "woodland", l: locs });
+  }
+
+  /* A climate entry naming a world the dump lacks is a typo or a stale table. */
+  for (const w of CLIMATE_OF.keys()) {
+    if (!out.some((o) => o.w === w)) warn(`WORLD_CLIMATE names ${w}, which has no anchors in the dump`);
   }
 
   /* Stable order: group as first seen in the dump, then display name. */
@@ -305,6 +400,69 @@ function inferRole(entry) {
   return null;
 }
 
+/* The camo variant a unit's classname names, per CAMO_TOKENS. */
+function variantOf(entry) {
+  const hits = [];
+  for (const tok of entry.classname.split("_")) {
+    const t = CAMO_BY_TOKEN.get(tok);
+    if (t && !hits.some((h) => h.label === t.label)) hits.push(t);
+  }
+  if (!hits.length) {
+    const std = STANDARD_CAMO[entry.faction];
+    return std ? { label: std.label, climate: std.climate } : { label: "Standard", climate: null };
+  }
+  return {
+    label: hits.map((h) => h.label).join(" "),
+    climate: hits.find((h) => h.climate)?.climate || null,
+  };
+}
+
+/*
+ * One classname per role from `units`. Ranking: the faction's dominant addon, then fewest
+ * requirements, then the shortest classname (base over variants), then name.
+ * Returns the roster before ROLE_FALLBACK, so coverage counts only directly-inferred roles.
+ */
+function inferRoster(units, dominant) {
+  const candidates = new Map();        // role -> entries
+  for (const u of units) {
+    const role = inferRole(u);
+    if (!role) continue;
+    if (!candidates.has(role)) candidates.set(role, []);
+    candidates.get(role).push(u);
+  }
+
+  const roster = {};
+  for (const role of ROLES) {
+    const list = candidates.get(role);
+    if (!list || !list.length) continue;
+    const best = [...list].sort((a, b) => {
+      const ad = a.addons.some((x) => x === dominant) ? 0 : 1;
+      const bd = b.addons.some((x) => x === dominant) ? 0 : 1;
+      if (ad !== bd) return ad - bd;                              // dominant addon wins
+      const ac = a.addons.filter((x) => !COMPAT_ADDON.test(x)).length;
+      const bc = b.addons.filter((x) => !COMPAT_ADDON.test(x)).length;
+      if (ac !== bc) return ac - bc;                              // fewest requirements
+      if (a.classname.length !== b.classname.length) return a.classname.length - b.classname.length;
+      return a.classname.localeCompare(b.classname, "en");        // base over variants
+    })[0];
+    roster[role] = best.classname;
+  }
+  return roster;
+}
+
+const coverageOf = (roster) => ROLES.filter((r) => roster[r]).length;
+
+function applyFallback(roster) {
+  for (const [role, alternatives] of Object.entries(ROLE_FALLBACK)) {
+    if (roster[role]) continue;
+    const alt = alternatives.find((a) => roster[a]);
+    if (alt) roster[role] = roster[alt];
+  }
+  return roster;
+}
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+
 function buildFactions() {
   const classes = JSON.parse(readFileSync(CLASSES_SRC, "utf8"));
   const infantry = classes.filter((e) =>
@@ -333,6 +491,7 @@ function buildFactions() {
 
   const factions = [];
   const dropped = [];
+  const variantSummary = [];
 
   for (const [key, units] of [...groups].sort((a, b) => a[0].localeCompare(b[0], "en"))) {
     const [side, faction] = key.split("|");
@@ -350,50 +509,68 @@ function buildFactions() {
     }
     const dominant = [...histogram].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en"))[0]?.[0];
 
-    const candidates = new Map();        // role -> entries
-    for (const u of units) {
-      const role = inferRole(u);
-      if (!role) continue;
-      if (!candidates.has(role)) candidates.set(role, []);
-      candidates.get(role).push(u);
-    }
-
-    const roster = {};
-    for (const role of ROLES) {
-      const list = candidates.get(role);
-      if (!list || !list.length) continue;
-      const best = [...list].sort((a, b) => {
-        const ad = a.addons.some((x) => x === dominant) ? 0 : 1;
-        const bd = b.addons.some((x) => x === dominant) ? 0 : 1;
-        if (ad !== bd) return ad - bd;                              // dominant addon wins
-        const ac = a.addons.filter((x) => !COMPAT_ADDON.test(x)).length;
-        const bc = b.addons.filter((x) => !COMPAT_ADDON.test(x)).length;
-        if (ac !== bc) return ac - bc;                              // fewest requirements
-        if (a.classname.length !== b.classname.length) return a.classname.length - b.classname.length;
-        return a.classname.localeCompare(b.classname, "en");        // base over variants
-      })[0];
-      roster[role] = best.classname;
-    }
-
     const verified = VERIFIED[key];
-    if (verified?.roster) Object.assign(roster, verified.roster);
+    let roster, variants = [];
 
-    const coverage = ROLES.filter((r) => roster[r]).length;
+    if (verified) {
+      /* Hand-picked rosters are already one uniform; they are not split. */
+      roster = inferRoster(units, dominant);
+      if (verified.roster) Object.assign(roster, verified.roster);
+    } else {
+      /* One roster per camo variant, so a squad never mixes uniforms. ROLE_FALLBACK is
+       * applied within a variant, never across them: a missing role borrows a neighbour
+       * in the same uniform, or falls to that uniform's rifleman at runtime. */
+      const byVariant = new Map();
+      for (const u of units) {
+        const v = variantOf(u);
+        if (!byVariant.has(v.label)) byVariant.set(v.label, { ...v, units: [] });
+        byVariant.get(v.label).units.push(u);
+      }
+      for (const v of byVariant.values()) {
+        const r = inferRoster(v.units, dominant);
+        const c = coverageOf(r);
+        if (!r.rifle || c < MIN_COVERAGE) continue;
+        variants.push({ i: slug(v.label), n: v.label, z: v.climate, c, size: v.units.length, r });
+      }
+      /* The default — what the generator emits when the map's climate matches no variant —
+       * must be a uniform that is plausible anywhere. Snow, urban grey and jungle camo
+       * never are, so they rank last however full their roster. Then the fullest roster,
+       * then woodland over desert over unclassed, then the largest uniform family. */
+      const SPECIAL = new Set(["winter", "urban", "tropical"]);
+      const CLIMATE_RANK = { woodland: 0, arid: 1 };
+      const rank = (v) => CLIMATE_RANK[v.z] ?? 2;
+      variants.sort((a, b) =>
+        SPECIAL.has(a.z) - SPECIAL.has(b.z) || b.c - a.c || rank(a) - rank(b) ||
+        b.size - a.size || a.n.localeCompare(b.n, "en"));
+
+      if (variants.length) {
+        roster = { ...variants[0].r };
+      } else {
+        roster = inferRoster(units, dominant);
+        if (byVariant.size > 1 && coverageOf(roster) >= MIN_COVERAGE) {
+          warn(`${key}: no single camo reaches ${MIN_COVERAGE}/13 roles (${[...byVariant.keys()].join(", ")}); roster mixes uniforms`);
+        }
+      }
+    }
+
+    const coverage = coverageOf(roster);
     if (!roster.rifle || coverage < MIN_COVERAGE) {
       dropped.push(`${key} (${coverage}/13)`);
       continue;
     }
 
-    for (const [role, alternatives] of Object.entries(ROLE_FALLBACK)) {
-      if (roster[role]) continue;
-      const alt = alternatives.find((a) => roster[a]);
-      if (alt) roster[role] = roster[alt];
+    applyFallback(roster);
+    for (const v of variants) applyFallback(v.r);
+    if (variants.length > 1) {
+      variantSummary.push(`${key}: ${variants.map((v) => `${v.n}${v.z ? ` [${v.z}]` : ""} ${v.c}/13`).join(", ")}`);
     }
 
     /* Addon requirements, per classname rather than per faction: a faction-wide union
-     * over-declares mods for roles a given mission never emits. */
+     * over-declares mods for roles a given mission never emits. Every variant's classnames
+     * are covered, since the generator may emit any of them. */
     const addonsFor = {};
-    const emitted = new Set([...Object.values(roster), ...(verified?.slots || [])]);
+    const primary = new Set([...Object.values(roster), ...(verified?.slots || [])]);
+    const emitted = new Set([...primary, ...variants.flatMap((v) => Object.values(v.r))]);
     const mods = new Set();
     for (const cls of emitted) {
       const entry = lookup(cls);
@@ -410,7 +587,8 @@ function buildFactions() {
       for (const a of needed) {
         const tag = modTagFor(a);
         if (!tag) throw new Error(`addon "${a}" matches no MOD_TAGS rule — add one`);
-        mods.add(tag.id);
+        /* The picker's mod grouping follows the default uniform, not every variant. */
+        if (primary.has(cls)) mods.add(tag.id);
       }
     }
 
@@ -425,12 +603,13 @@ function buildFactions() {
       m: nonVanilla.length ? nonVanilla.sort()[0] : "vanilla",
       c: coverage,
       r: roster,
+      ...(variants.length > 1 ? { v: variants.map(({ i, n, z, c, r }) => ({ i, n, z, c, r })) } : {}),
       a: addonsFor,
       ...(verified?.slots ? { p: verified.slots } : {}),
     });
   }
 
-  return { factions, addonTable, dropped };
+  return { factions, addonTable, dropped, variantSummary };
 }
 
 /* ==========================================================================
@@ -443,7 +622,7 @@ const j = JSON.stringify;
 
 function emitWorlds(worlds) {
   return `var WORLD_DATA = [\n${worlds.map((w) =>
-    ` {w:${j(w.w)},d:${j(w.d)},g:${j(w.g)},s:${w.s},l:[\n` +
+    ` {w:${j(w.w)},d:${j(w.d)},g:${j(w.g)},s:${w.s},z:${j(w.z)},l:[\n` +
     w.l.map((l) => `  [${j(l[0])},${j(l[1])},${l[2]},${l[3]},${l[4]}]`).join(",\n") +
     `\n ]}`).join(",\n")}\n];`;
 }
@@ -453,6 +632,7 @@ function emitFactions({ factions, addonTable }) {
     `var FACTION_DATA = [\n${factions.map((f) =>
       ` {k:${j(f.k)},s:${j(f.s)},n:${j(f.n)},t:${j(f.t)},m:${j(f.m)},c:${f.c},\n` +
       `  r:${j(f.r)},\n` +
+      (f.v ? `  v:[\n${f.v.map((v) => `   ${j(v)}`).join(",\n")}\n  ],\n` : "") +
       (f.p ? `  p:${j(f.p)},\n` : "") +
       `  a:${j(f.a)}}`).join(",\n")}\n];`;
 }
@@ -505,6 +685,8 @@ if (CHECK) {
   console.log(`  ${worlds.length} worlds, ${locations} anchors, ${groups.length} groups`);
   console.log(`  ${factionData.factions.length} factions, ${factionData.addonTable.length} distinct addons`);
   console.log(`  ${factionData.dropped.length} factions dropped below ${MIN_COVERAGE}/13 coverage`);
+  console.log(`  ${factionData.variantSummary.length} factions offer a camo choice:`);
+  for (const line of factionData.variantSummary) console.log(`    ${line}`);
   console.log(`  ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB total`);
 }
 
