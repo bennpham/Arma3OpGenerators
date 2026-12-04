@@ -220,6 +220,10 @@
         <label for="faction">Enemy faction <span class="val" id="vFaction">—</span></label>
         <select id="faction"></select>
       </div>
+      <div class="field" id="camoField" hidden>
+        <label for="camo">Camo <span class="val" id="vCamo">—</span></label>
+        <select id="camo"></select>
+      </div>
       <div class="field">
         <label for="strength">Strength <span class="val" id="vStrength">Standard</span></label>
         <input type="range" id="strength" min="0" max="3" step="1" value="1">
@@ -259,6 +263,10 @@
       <div class="field">
         <label for="pfaction">Player faction <span class="val" id="vPFaction">—</span></label>
         <select id="pfaction"></select>
+      </div>
+      <div class="field" id="pcamoField" hidden>
+        <label for="pcamo">Camo <span class="val" id="vPCamo">—</span></label>
+        <select id="pcamo"></select>
       </div>
       <div class="field">
         <label for="squad">Playable slots <span class="val" id="vSquad">4</span></label>
@@ -359,7 +367,7 @@ var MOD_TAGS = {
 
 /* >>> GENERATED: WORLD_DATA — do not edit; run: node tools/build-data.mjs <<< */
 var WORLD_DATA = [
- {w:"Altis",d:"Altis",g:"Vanilla maps",s:30720,l:[
+ {w:"Altis",d:"Altis",g:"Vanilla maps",s:30720,z:"mediterranean",l:[
   ["Abdera","v",9425,20284,453],
   ["Agela","h",9186,8388,400],
   ["Aggelochori","v",3688,13776,400],
@@ -434,7 +442,7 @@ var WORLD_DATA = [
   ["Topolia","v",7376,15430,400],
   ["Zaros","c",9092,11962,500]
  ]},
- {w:"Enoch",d:"Livonia",g:"Vanilla maps",s:12800,l:[
+ {w:"Enoch",d:"Livonia",g:"Vanilla maps",s:12800,z:"woodland",l:[
   ["Adamów","v",3076,6851,750],
   ["Bielawa","v",1573,9677,750],
   ["Borek","v",9807,8495,750],
@@ -472,7 +480,7 @@ var WORLD_DATA = [
   ["Zalesie","v",896,5536,750],
   ["Zapadlisko","v",8058,8712,750]
  ]},
- {w:"Malden",d:"Malden 2035",g:"Vanilla maps",s:12800,l:[
+ {w:"Malden",d:"Malden 2035",g:"Vanilla maps",s:12800,z:"mediterranean",l:[
   ["Airport","v",8173,10114,120],
   ["Arudy","v",5537,6983,100],
   ["Cancon","v",5404,2796,100],
@@ -498,7 +506,7 @@ var WORLD_DATA = [
   ["Sainte Marie","v",5547,4233,100],
   ["Vigny","v",3069,6835,100]
  ]},
- {w:"Stratis",d:"Stratis",g:"Vanilla maps",s:8192,l:[
+ {w:"Stratis",d:"Stratis",g:"Vanilla maps",s:8192,z:"mediterranean",l:[
   ["Agia Marina","C",2915,6165,200],
   ["Air Station Mike-26","v",4279,3856,151],
   ["Camp Maxwell","v",3253,2984,121],
@@ -518,7 +526,7 @@ var WORLD_DATA = [
   ["Kamino Firing Range","v",6402,5427,62],
   ["Stratis Air Base","c",1987,5626,369]
  ]},
- {w:"Tanoa",d:"Tanoa",g:"Vanilla maps",s:15360,l:[
+ {w:"Tanoa",d:"Tanoa",g:"Vanilla maps",s:15360,z:"tropical",l:[
   ["Aéroport de Tanoa","a",6953,7400,450],
   ["Ba","v",14295,11680,200],
   ["Bala Airstrip","a",2089,3524,300],
@@ -605,7 +613,7 @@ var WORLD_DATA = [
   ["Vatukoulo","v",14057,9956,300],
   ["Yanukka","v",3051,3449,300]
  ]},
- {w:"VTF_Lybor",d:"Lybor",g:"Global mobilization or mods relating to it",s:6144,l:[
+ {w:"VTF_Lybor",d:"Lybor",g:"Global mobilization or mods relating to it",s:6144,z:"woodland",l:[
   ["airstrip","a",3116,3017,50],
   ["Kadeny","v",4582,3135,100],
   ["Kinney","c",3302,3833,100],
@@ -613,7 +621,7 @@ var WORLD_DATA = [
   ["Miro","v",6033,4270,100],
   ["Rumi","v",3876,3852,100]
  ]},
- {w:"VTF_Lybor_Winter",d:"Lybor (Winter)",g:"Global mobilization or mods relating to it",s:6144,l:[
+ {w:"VTF_Lybor_Winter",d:"Lybor (Winter)",g:"Global mobilization or mods relating to it",s:6144,z:"winter",l:[
   ["airstrip","a",3116,3017,50],
   ["Kadeny","v",4582,3135,100],
   ["Kinney","c",3302,3833,100],
@@ -621,7 +629,7 @@ var WORLD_DATA = [
   ["Miro","v",6033,4270,100],
   ["Rumi","v",3876,3852,100]
  ]},
- {w:"WL_Rosche",d:"Rosche, Germany (2.0)",g:"Global mobilization or mods relating to it",s:15360,l:[
+ {w:"WL_Rosche",d:"Rosche, Germany (2.0)",g:"Global mobilization or mods relating to it",s:15360,z:"woodland",l:[
   ["Batensen","c",12903,3354,317],
   ["Borg","c",12162,9532,300],
   ["Bruchwedel","c",10740,11650,300],
@@ -677,7 +685,7 @@ var WORLD_DATA = [
   ["Woltersburg","c",3043,6887,162],
   ["Woltersburg Sud","v",3449,6743,162]
  ]},
- {w:"gm_weferlingen_summer",d:"Weferlingen",g:"Global mobilization or mods relating to it",s:20480,l:[
+ {w:"gm_weferlingen_summer",d:"Weferlingen",g:"Global mobilization or mods relating to it",s:20480,z:"woodland",l:[
   ["Ahmstorf","v",2177,8261,500],
   ["Bahrdorf","v",9479,16387,500],
   ["Barmke","c",5567,3536,500],
@@ -747,7 +755,7 @@ var WORLD_DATA = [
   ["Walbeck","v",13751,4628,500],
   ["Weferlingen","C",13247,8528,500]
  ]},
- {w:"gm_weferlingen_winter",d:"Weferlingen (Winter)",g:"Global mobilization or mods relating to it",s:20480,l:[
+ {w:"gm_weferlingen_winter",d:"Weferlingen (Winter)",g:"Global mobilization or mods relating to it",s:20480,z:"winter",l:[
   ["Ahmstorf","v",2177,8261,500],
   ["Bahrdorf","v",9479,16387,500],
   ["Barmke","c",5567,3536,500],
@@ -817,7 +825,7 @@ var WORLD_DATA = [
   ["Walbeck","v",13751,4628,500],
   ["Weferlingen","C",13247,8528,500]
  ]},
- {w:"cam_lao_nam",d:"Cam Lao Nam",g:"Vietnam",s:20480,l:[
+ {w:"cam_lao_nam",d:"Cam Lao Nam",g:"Vietnam",s:20480,z:"tropical",l:[
   ["A Lieng","v",10696,12390,144],
   ["An Hoa","v",19194,5354,160],
   ["An Sung Song","v",1611,16755,200],
@@ -927,7 +935,7 @@ var WORLD_DATA = [
   ["Xom Ram","v",14244,18077,500],
   ["Yen Tinh","v",6442,9211,250]
  ]},
- {w:"dong_giang",d:"Dong Giang",g:"Vietnam",s:13312,l:[
+ {w:"dong_giang",d:"Dong Giang",g:"Vietnam",s:13312,z:"tropical",l:[
   ["A'Ur","v",462,11403,0],
   ["Ban Con","v",4227,4614,0],
   ["Cr'toonh","v",2000,6628,0],
@@ -957,7 +965,7 @@ var WORLD_DATA = [
   ["Thon 59B","v",1846,4611,0],
   ["Yen Minh","v",10068,6075,0]
  ]},
- {w:"vn_khe_sanh",d:"Khe Sanh",g:"Vietnam",s:15360,l:[
+ {w:"vn_khe_sanh",d:"Khe Sanh",g:"Vietnam",s:15360,z:"tropical",l:[
   ["A Bung","v",4133,6307,70],
   ["A Coi","v",4863,3559,70],
   ["A Ho","v",5807,4900,70],
@@ -1096,7 +1104,7 @@ var WORLD_DATA = [
   ["Xom Con","v",8411,6565,70],
   ["Xom Ta Can","v",6675,6621,70]
  ]},
- {w:"vnx_rssz",d:"Rung Sat Special Zone",g:"Vietnam",s:20480,l:[
+ {w:"vnx_rssz",d:"Rung Sat Special Zone",g:"Vietnam",s:20480,z:"tropical",l:[
   ["Ap Ba","v",1039,5465,111],
   ["Ap Binh Hoa","v",5164,11517,261],
   ["Ap Binh Hoa","v",5657,10315,72],
@@ -1176,7 +1184,7 @@ var WORLD_DATA = [
   ["Xom Vinh","v",2305,3254,174],
   ["Xom Vung Gam","v",9563,14369,171]
  ]},
- {w:"vn_the_bra",d:"The Bra",g:"Vietnam",s:5120,l:[
+ {w:"vn_the_bra",d:"The Bra",g:"Vietnam",s:5120,z:"tropical",l:[
   ["Antoum","v",760,2550,349],
   ["Ban Chom","v",3802,1894,172],
   ["Ban Dac Maruk","v",1332,4480,349],
@@ -1190,13 +1198,13 @@ var WORLD_DATA = [
   ["Vangtat Kang","v",2482,3258,132],
   ["Xayden","v",4788,2753,259]
  ]},
- {w:"Bootcamp_ACR",d:"Bukovina",g:"CUP",s:3840,l:[
+ {w:"Bootcamp_ACR",d:"Bukovina",g:"CUP",s:3840,z:"woodland",l:[
   ["Airfield","a",1828,1705,100],
   ["Grishino","c",2980,1790,100],
   ["Kabanino","c",2348,95,100],
   ["Vybor","c",904,433,100]
  ]},
- {w:"Woodland_ACR",d:"Bystrica",g:"CUP",s:8192,l:[
+ {w:"Woodland_ACR",d:"Bystrica",g:"CUP",s:8192,z:"woodland",l:[
   ["Chernogorsk","C",1336,1817,100],
   ["Dolina","v",5881,5772,100],
   ["Elektrozavodsk","c",5036,1328,100],
@@ -1218,7 +1226,7 @@ var WORLD_DATA = [
   ["Tulga","v",7376,3607,100],
   ["Vyshnoye","v",1165,5295,100]
  ]},
- {w:"Chernarus",d:"Chernarus (Autumn)",g:"CUP",s:15360,l:[
+ {w:"Chernarus",d:"Chernarus (Autumn)",g:"CUP",s:15360,z:"woodland",l:[
   ["Airfield 1","a",4784,2564,100],
   ["Airfield 2","a",4828,10205,100],
   ["Altar","h",8138,9139,50],
@@ -1290,7 +1298,7 @@ var WORLD_DATA = [
   ["Windy Mountain","h",3893,4201,339],
   ["Zelenogorsk","c",2774,5380,200]
  ]},
- {w:"Chernarus_Summer",d:"Chernarus (Summer)",g:"CUP",s:15360,l:[
+ {w:"Chernarus_Summer",d:"Chernarus (Summer)",g:"CUP",s:15360,z:"woodland",l:[
   ["Airfield 1","a",4784,2564,100],
   ["Airfield 2","a",4828,10205,100],
   ["Altar","h",8138,9139,50],
@@ -1362,7 +1370,7 @@ var WORLD_DATA = [
   ["Windy Mountain","h",3893,4201,339],
   ["Zelenogorsk","c",2774,5380,200]
  ]},
- {w:"Chernarus_Winter",d:"Chernarus (Winter)",g:"CUP",s:15360,l:[
+ {w:"Chernarus_Winter",d:"Chernarus (Winter)",g:"CUP",s:15360,z:"winter",l:[
   ["Airfield 1","a",4784,2564,100],
   ["Airfield 2","a",4828,10205,100],
   ["Altar","h",8138,9139,50],
@@ -1434,11 +1442,11 @@ var WORLD_DATA = [
   ["Windy Mountain","h",3893,4201,339],
   ["Zelenogorsk","c",2774,5380,200]
  ]},
- {w:"Porto",d:"Porto",g:"CUP",s:5120,l:[
+ {w:"Porto",d:"Porto",g:"CUP",s:5120,z:"mediterranean",l:[
   ["Largo","v",3192,2964,60],
   ["Porto","c",2603,2421,80]
  ]},
- {w:"Sara",d:"Sahrani",g:"CUP",s:20480,l:[
+ {w:"Sara",d:"Sahrani",g:"CUP",s:20480,z:"mediterranean",l:[
   ["Ambergris","v",7670,9182,100],
   ["Arcadia","v",7601,6436,100],
   ["BAGANGO","C",14240,12534,300],
@@ -1502,10 +1510,10 @@ var WORLD_DATA = [
   ["Virgo","h",17539,17941,100],
   ["Yoro","v",9751,8724,100]
  ]},
- {w:"Shapur_BAF",d:"Shapur",g:"CUP",s:2048,l:[
+ {w:"Shapur_BAF",d:"Shapur",g:"CUP",s:2048,z:"arid",l:[
   ["Shapur e-Dalanper","c",1574,1374,100]
  ]},
- {w:"SaraLite",d:"Southern Sahrani",g:"CUP",s:10240,l:[
+ {w:"SaraLite",d:"Southern Sahrani",g:"CUP",s:10240,z:"mediterranean",l:[
   ["Ambergris","v",2790,6422,100],
   ["Arcadia","v",2721,3676,100],
   ["Balmopan","v",3156,6696,100],
@@ -1533,7 +1541,7 @@ var WORLD_DATA = [
   ["Tiberia","v",4526,2386,100],
   ["Yoro","v",4871,5964,100]
  ]},
- {w:"Takistan",d:"Takistan",g:"CUP",s:12800,l:[
+ {w:"Takistan",d:"Takistan",g:"CUP",s:12800,z:"arid",l:[
   ["Anar","c",6031,5659,200],
   ["AqTappa","h",10480,7524,100],
   ["Bamjahan","h",12285,4802,100],
@@ -1584,7 +1592,7 @@ var WORLD_DATA = [
   ["Timurkalay","v",8888,5181,100],
   ["Zavarak","c",9952,11651,200]
  ]},
- {w:"Mountains_ACR",d:"Takistan Mountains",g:"CUP",s:12800,l:[
+ {w:"Mountains_ACR",d:"Takistan Mountains",g:"CUP",s:12800,z:"arid",l:[
   ["Anar","c",5443,5659,200],
   ["Chak Chak","c",3788,755,200],
   ["Chaman","c",0,2811,200],
@@ -1605,7 +1613,7 @@ var WORLD_DATA = [
   ["Sultansafe","v",5991,1955,100],
   ["Taj","h",172,2454,100]
  ]},
- {w:"Sara_DBE1",d:"United Sahrani",g:"CUP",s:20480,l:[
+ {w:"Sara_DBE1",d:"United Sahrani",g:"CUP",s:20480,z:"mediterranean",l:[
   ["Ambergris","v",7670,9182,100],
   ["Arcadia","v",7601,6436,100],
   ["BAGANGO","C",14240,12534,300],
@@ -1669,11 +1677,11 @@ var WORLD_DATA = [
   ["Virgo","h",17539,17941,100],
   ["Yoro","v",9751,8724,100]
  ]},
- {w:"Utes",d:"Utes",g:"CUP",s:5120,l:[
+ {w:"Utes",d:"Utes",g:"CUP",s:5120,z:"mediterranean",l:[
   ["Kamenyy","v",3335,4446,100],
   ["Strelka","v",4374,3204,100]
  ]},
- {w:"Zargabad",d:"Zargabad",g:"CUP",s:8192,l:[
+ {w:"Zargabad",d:"Zargabad",g:"CUP",s:8192,z:"arid",l:[
   ["Azizayt","v",1930,4653,100],
   ["Hazar Bagh","v",3944,5958,100],
   ["Nango","c",2824,5022,100],
@@ -1681,7 +1689,7 @@ var WORLD_DATA = [
   ["Yarum","v",4154,3593,100],
   ["Zargabad","C",4071,4183,300]
  ]},
- {w:"Eden",d:"Everon",g:"CWR3",s:12800,l:[
+ {w:"Eden",d:"Everon",g:"CWR3",s:12800,z:"woodland",l:[
   ["Chotain","v",7057,5987,50],
   ["Durras","c",8835,2710,50],
   ["Entre Deux","v",5735,7059,100],
@@ -1701,7 +1709,7 @@ var WORLD_DATA = [
   ["Tyrone","v",4946,9056,50],
   ["Vernon","v",9142,2159,50]
  ]},
- {w:"Cain",d:"Kolgujev",g:"CWR3",s:12800,l:[
+ {w:"Cain",d:"Kolgujev",g:"CWR3",s:12800,z:"woodland",l:[
   ["Ð’Ð¾ÑÐºÐ¾Ð²Ð¾ (Voskovo)","v",11435,10520,100],
   ["Ð’ÐµÐ»Ð¸ÐºÐ°Ñ (Velikaya)","v",3332,6934,100],
   ["Ð›Ð°Ð´Ð²Ð°-Ð’ÐµÑ‚ÐºÐ° (Ladva-Vetka)","v",9839,9382,100],
@@ -1710,7 +1718,7 @@ var WORLD_DATA = [
   ["ÐžÑˆÑ‚Ð° (Oshta)","v",9715,10063,100],
   ["Sennaya","h",5066,6332,100]
  ]},
- {w:"Abel",d:"Malden",g:"CWR3",s:12800,l:[
+ {w:"Abel",d:"Malden",g:"CWR3",s:12800,z:"mediterranean",l:[
   ["Arudy","v",5535,6972,130],
   ["Cancon","v",5411,2796,130],
   ["Chapoi","c",5844,3544,230],
@@ -1755,7 +1763,7 @@ var WORLD_DATA = [
   ["Sainte Marie","v",5555,4216,130],
   ["Vigny","v",3066,6834,130]
  ]},
- {w:"Noe",d:"Nogova",g:"CWR3",s:12800,l:[
+ {w:"Noe",d:"Nogova",g:"CWR3",s:12800,z:"woodland",l:[
   ["Bludov","v",2375,9728,100],
   ["Mirov","c",3961,7034,100],
   ["Modrava","c",1678,9520,100],
@@ -1764,7 +1772,7 @@ var WORLD_DATA = [
   ["Petrovice","c",4064,5172,100],
   ["Vidlakov","c",4240,3639,100]
  ]},
- {w:"CUP_Chernarus_A3",d:"Chernarus 2020",g:"CUP 2.0",s:15360,l:[
+ {w:"CUP_Chernarus_A3",d:"Chernarus 2020",g:"CUP 2.0",s:15360,z:"woodland",l:[
   ["Airfield 1","a",4784,2564,100],
   ["Airfield 2","a",4828,10205,100],
   ["Altar","h",8138,9139,50],
@@ -1878,7 +1886,7 @@ var WORLD_DATA = [
   ["Zelenogorsk","c",2751,5425,200],
   ["Zvir","v",490,5222,100]
  ]},
- {w:"cup_Zargabad_a3",d:"Zargabad 2025",g:"CUP 2.0",s:8192,l:[
+ {w:"cup_Zargabad_a3",d:"Zargabad 2025",g:"CUP 2.0",s:8192,z:"arid",l:[
   ["Azizayt","v",1930,4653,100],
   ["Hazar Bagh","v",3944,5958,100],
   ["Jare Tel","v",7552,1816,55],
@@ -1889,18 +1897,18 @@ var WORLD_DATA = [
   ["Yarum","v",4154,3593,100],
   ["Zargabad","C",4179,4265,200]
  ]},
- {w:"SPEX_Carentan",d:"Carentan",g:"WW2 (Spearhead 1944)",s:8192,l:[
+ {w:"SPEX_Carentan",d:"Carentan",g:"WW2 (Spearhead 1944)",s:8192,z:"woodland",l:[
   ["Angoville-au-Plain","v",4078,6817,300],
   ["Cantepie","v",858,945,300],
   ["Carentan","c",4902,1871,400],
   ["Houesville","v",1604,6970,300],
   ["Saint-Come-du-Mont","v",2754,5291,300]
  ]},
- {w:"SPEX_Lingevres",d:"Lingevres",g:"WW2 (Spearhead 1944)",s:4096,l:[
+ {w:"SPEX_Lingevres",d:"Lingevres",g:"WW2 (Spearhead 1944)",s:4096,z:"woodland",l:[
   ["Bernieres","v",833,3492,300],
   ["Lingevres","v",2003,1580,300]
  ]},
- {w:"SPE_Mortain",d:"Mortain",g:"WW2 (Spearhead 1944)",s:8192,l:[
+ {w:"SPE_Mortain",d:"Mortain",g:"WW2 (Spearhead 1944)",s:8192,z:"woodland",l:[
   ["Ã‰glise Saint Hilaire","v",4113,3448,63],
   ["Airstrip","a",679,4097,63],
   ["Belle Eau","v",5162,5997,100],
@@ -1939,7 +1947,7 @@ var WORLD_DATA = [
   ["Ruandelle","v",6729,2485,76],
   ["Saint Barthélemy","v",3519,6694,333]
  ]},
- {w:"SPE_Normandy",d:"Normandy",g:"WW2 (Spearhead 1944)",s:12288,l:[
+ {w:"SPE_Normandy",d:"Normandy",g:"WW2 (Spearhead 1944)",s:12288,z:"woodland",l:[
   ["Airstrip","a",10945,10101,200],
   ["Beaucoudray","v",9538,2313,54],
   ["Cambernon","v",534,8952,120],
@@ -2060,7 +2068,7 @@ var WORLD_DATA = [
   ["Village de la Guesnonnière","v",1722,10457,47],
   ["Villebaudon","v",8667,2404,71]
  ]},
- {w:"SPEX_Utah_Beach",d:"Utah Beach",g:"WW2 (Spearhead 1944)",s:8192,l:[
+ {w:"SPEX_Utah_Beach",d:"Utah Beach",g:"WW2 (Spearhead 1944)",s:8192,z:"woodland",l:[
   ["Airstrip","a",695,2318,200],
   ["Azeville","v",1147,4783,200],
   ["Chef du Pont","v",238,642,200],
@@ -2080,7 +2088,7 @@ var WORLD_DATA = [
   ["Sainte Mere Eglise","v",1090,2007,200],
   ["Turqueville","v",2577,1895,200]
  ]},
- {w:"swu_public_salman_map",d:"Al Salman, Iraq",g:"All other Custom",s:10240,l:[
+ {w:"swu_public_salman_map",d:"Al Salman, Iraq",g:"All other Custom",s:10240,z:"arid",l:[
   ["Abyahreza","v",2000,2887,263],
   ["Al Awja","v",8422,6726,329],
   ["Al Badalah","v",4318,7192,263],
@@ -2105,7 +2113,7 @@ var WORLD_DATA = [
   ["Sahwani Suburb","v",4345,5906,329],
   ["Salman Bazaar","v",3628,6255,417]
  ]},
- {w:"MCN_Aliabad",d:"Aliabad Region",g:"All other Custom",s:5120,l:[
+ {w:"MCN_Aliabad",d:"Aliabad Region",g:"All other Custom",s:5120,z:"arid",l:[
   ["Abad","c",2196,2902,200],
   ["Ahmad Golam","c",1971,2129,200],
   ["Darshag","v",2591,1828,100],
@@ -2121,7 +2129,7 @@ var WORLD_DATA = [
   ["Tagaw","v",3634,2166,100],
   ["Wolak","c",3765,3254,200]
  ]},
- {w:"tem_anizay",d:"Anizay",g:"All other Custom",s:10240,l:[
+ {w:"tem_anizay",d:"Anizay",g:"All other Custom",s:10240,z:"arid",l:[
   ["Akhund","v",1998,2222,200],
   ["Anizay","c",4086,8006,200],
   ["Baluchan","v",502,7097,200],
@@ -2161,7 +2169,7 @@ var WORLD_DATA = [
   ["Zaranj","v",6171,7022,200],
   ["Zarifkheyl","v",4664,9125,200]
  ]},
- {w:"chongo",d:"Chongo, Angola v1.30",g:"All other Custom",s:12288,l:[
+ {w:"chongo",d:"Chongo, Angola v1.30",g:"All other Custom",s:12288,z:"woodland",l:[
   ["Akomo","h",445,8150,400],
   ["Bammio","h",6841,5107,280],
   ["Bartin","h",6601,6024,140],
@@ -2187,7 +2195,7 @@ var WORLD_DATA = [
   ["Rongo","h",7996,9889,300],
   ["Swagga","c",10831,10665,1400]
  ]},
- {w:"fallujah",d:"Fallujah 2.0",g:"All other Custom",s:10240,l:[
+ {w:"fallujah",d:"Fallujah 2.0",g:"All other Custom",s:10240,z:"arid",l:[
   ["Al-Fallujah","c",5479,5103,100],
   ["Askari","c",6691,5710,50],
   ["Industrial Park","c",5946,4684,50],
@@ -2201,7 +2209,7 @@ var WORLD_DATA = [
   ["Shurta","c",5274,6271,50],
   ["Sinai","c",5325,3169,50]
  ]},
- {w:"MCN_HazarKot",d:"Hazar-Kot Valley",g:"All other Custom",s:12800,l:[
+ {w:"MCN_HazarKot",d:"Hazar-Kot Valley",g:"All other Custom",s:12800,z:"arid",l:[
   ["Daraz Gerd","v",3774,1366,365],
   ["Ghar Bargur","h",4298,4408,155],
   ["Ghar Uwfaqat","h",3065,841,500],
@@ -2219,7 +2227,7 @@ var WORLD_DATA = [
   ["Takur Shirak","h",3213,2978,155],
   ["Wazghar","v",3822,3903,255]
  ]},
- {w:"tem_kujari",d:"Kujari",g:"All other Custom",s:16384,l:[
+ {w:"tem_kujari",d:"Kujari",g:"All other Custom",s:16384,z:"arid",l:[
   ["Afofo","v",364,6966,200],
   ["Afofo Bangoua","v",809,7751,200],
   ["Afofo Gangna","v",421,7993,200],
@@ -2284,7 +2292,7 @@ var WORLD_DATA = [
   ["Wondori","v",9054,14376,200],
   ["Yusufari","v",11879,2710,200]
  ]},
- {w:"lythium",d:"Lythium ,FFAA",g:"All other Custom",s:20480,l:[
+ {w:"lythium",d:"Lythium ,FFAA",g:"All other Custom",s:20480,z:"arid",l:[
   ["AbiValley","v",3088,8113,50],
   ["AdrianRiver","h",16669,1798,300],
   ["Afarat","v",16321,20143,100],
@@ -2342,7 +2350,7 @@ var WORLD_DATA = [
   ["Zhapir","v",4946,11804,100],
   ["Zregurat","v",10801,1373,100]
  ]},
- {w:"Ruha",d:"Ruha",g:"All other Custom",s:8192,l:[
+ {w:"Ruha",d:"Ruha",g:"All other Custom",s:8192,z:"woodland",l:[
   ["Hietala","v",6184,5726,200],
   ["Hietalanmäki","v",3182,3360,200],
   ["Hipinmäki","v",2912,847,200],
@@ -2389,7 +2397,7 @@ var WORLD_DATA = [
   ["Virpimäki","v",5211,2161,200],
   ["Vuorenmaanloukko","v",764,3359,200]
  ]},
- {w:"juju_sahatra",d:"Sa'hatra",g:"All other Custom",s:8192,l:[
+ {w:"juju_sahatra",d:"Sa'hatra",g:"All other Custom",s:8192,z:"arid",l:[
   ["Al Hasath's Wall","h",5583,4361,222],
   ["Ardaft","v",8036,1271,46],
   ["Eastern Sa'hatra","c",6898,1805,328],
@@ -2402,14 +2410,14 @@ var WORLD_DATA = [
   ["Western Sa'hatra","c",5138,3025,255],
   ["Zakrit","v",5058,854,39]
  ]},
- {w:"seangola",d:"SE Angola 1974 v1.30",g:"All other Custom",s:10240,l:[
+ {w:"seangola",d:"SE Angola 1974 v1.30",g:"All other Custom",s:10240,z:"woodland",l:[
   ["Fort Rev","a",5239,1339,1000],
   ["Kleinplek","v",7170,7519,200],
   ["Nederset","v",6862,6270,350],
   ["Ou Lughawe","a",990,7465,1000],
   ["Tweehutte","v",6569,3914,150]
  ]},
- {w:"SefrouRamal",d:"Sefrou-Ramal",g:"All other Custom",s:10240,l:[
+ {w:"SefrouRamal",d:"Sefrou-Ramal",g:"All other Custom",s:10240,z:"arid",l:[
   ["Ait Ferhat","v",2370,2663,217],
   ["Ait Khammar","v",5795,1632,217],
   ["Ait Oulad","v",5597,3285,217],
@@ -2432,24 +2440,24 @@ var WORLD_DATA = [
   ["Tichla","v",4424,6156,234],
   ["Toughza","v",6856,3004,295]
  ]},
- {w:"Thirsk",d:"Thirsk",g:"All other Custom",s:5120,l:[
+ {w:"Thirsk",d:"Thirsk",g:"All other Custom",s:5120,z:"woodland",l:[
   ["Ð³Ð¸Ð±ÐµÐ»ÑŒ","v",2879,3244,100],
   ["Karhunhammas","c",4026,1206,100],
   ["Mustikkasaari","c",3530,4749,100],
   ["Radiomäki","h",4353,1370,100],
   ["THIRSK","C",1321,2039,100]
  ]},
- {w:"ThirskW",d:"Thirsk Winter",g:"All other Custom",s:5120,l:[
+ {w:"ThirskW",d:"Thirsk Winter",g:"All other Custom",s:5120,z:"winter",l:[
   ["Ð³Ð¸Ð±ÐµÐ»ÑŒ","v",2879,3244,100],
   ["Karhunhammas","c",4026,1206,100],
   ["Mustikkasaari","c",3530,4749,100],
   ["Radiomäki","h",4353,1370,100],
   ["THIRSK","C",1321,2039,100]
  ]},
- {w:"tem_vinjesvingenc",d:"Vinjesvingen",g:"All other Custom",s:6114,l:[
+ {w:"tem_vinjesvingenc",d:"Vinjesvingen",g:"All other Custom",s:6114,z:"woodland",l:[
   ["Vinje Airfield","v",4965,1083,300]
  ]},
- {w:"vt7",d:"Virolahti",g:"All other Custom",s:18000,l:[
+ {w:"vt7",d:"Virolahti",g:"All other Custom",s:18000,z:"woodland",l:[
   ["Aarre","v",5966,13717,300],
   ["Ala-Pihlaja","v",9553,9073,650],
   ["Eerikkälä","v",12663,5908,400],
@@ -2572,13 +2580,34 @@ var FACTION_DATA = [
   a:{"CUP_O_INS_Soldier":[1],"CUP_O_INS_Soldier_AR":[1],"CUP_O_INS_Soldier_GL":[1],"CUP_O_INS_Soldier_AT":[1],"CUP_O_INS_Medic":[1],"CUP_O_INS_Sniper":[1],"CUP_O_INS_Soldier_AA":[1],"CUP_O_INS_Officer":[1],"CUP_O_INS_Saboteur":[1],"CUP_O_INS_Soldier_MG":[1]}},
  {k:"EAST|CUP_O_RU",s:"East",n:"Russian Army",t:"Russian Army",m:"cup",c:13,
   r:{"sl":"CUP_O_RU_Soldier_SL","tl":"CUP_O_RU_Soldier_TL","rifle":"CUP_O_RU_Soldier","ar":"CUP_O_RU_Soldier_AR","gl":"CUP_O_RU_Soldier_GL","lat":"CUP_O_RU_Soldier_AT","medic":"CUP_O_RU_Medic","marksman":"CUP_O_RU_Soldier_Marksman","sniper":"CUP_O_RU_Sniper","aa":"CUP_O_RU_Soldier_AA","officer":"CUP_O_RU_Officer","engineer":"CUP_O_RU_Engineer","mg":"CUP_O_RU_Soldier_MG"},
-  a:{"CUP_O_RU_Soldier_SL":[2],"CUP_O_RU_Soldier_TL":[2],"CUP_O_RU_Soldier":[2],"CUP_O_RU_Soldier_AR":[2],"CUP_O_RU_Soldier_GL":[2],"CUP_O_RU_Soldier_AT":[2],"CUP_O_RU_Medic":[2],"CUP_O_RU_Soldier_Marksman":[2],"CUP_O_RU_Sniper":[2],"CUP_O_RU_Soldier_AA":[2],"CUP_O_RU_Officer":[2],"CUP_O_RU_Engineer":[2],"CUP_O_RU_Soldier_MG":[2]}},
+  v:[
+   {"i":"flora","n":"Flora","z":"woodland","c":13,"r":{"sl":"CUP_O_RU_Soldier_SL","tl":"CUP_O_RU_Soldier_TL","rifle":"CUP_O_RU_Soldier","ar":"CUP_O_RU_Soldier_AR","gl":"CUP_O_RU_Soldier_GL","lat":"CUP_O_RU_Soldier_AT","medic":"CUP_O_RU_Medic","marksman":"CUP_O_RU_Soldier_Marksman","sniper":"CUP_O_RU_Sniper","aa":"CUP_O_RU_Soldier_AA","officer":"CUP_O_RU_Officer","engineer":"CUP_O_RU_Engineer","mg":"CUP_O_RU_Soldier_MG"}},
+   {"i":"emr","n":"EMR","z":"woodland","c":13,"r":{"sl":"CUP_O_RU_Soldier_SL_EMR","tl":"CUP_O_RU_Soldier_TL_EMR","rifle":"CUP_O_RU_Soldier_EMR","ar":"CUP_O_RU_Soldier_AR_EMR","gl":"CUP_O_RU_Soldier_GL_EMR","lat":"CUP_O_RU_Soldier_AT_EMR","medic":"CUP_O_RU_Medic_EMR","marksman":"CUP_O_RU_Soldier_Marksman_EMR","sniper":"CUP_O_RU_Sniper_EMR","aa":"CUP_O_RU_Soldier_AA_EMR","officer":"CUP_O_RU_Officer_EMR","engineer":"CUP_O_RU_Engineer_EMR","mg":"CUP_O_RU_Soldier_MG_EMR"}},
+   {"i":"vdv_emr","n":"VDV EMR","z":"woodland","c":13,"r":{"sl":"CUP_O_RU_Soldier_SL_VDV_EMR","tl":"CUP_O_RU_Soldier_TL_VDV_EMR","rifle":"CUP_O_RU_Soldier_VDV_EMR","ar":"CUP_O_RU_Soldier_AR_VDV_EMR","gl":"CUP_O_RU_Soldier_GL_VDV_EMR","lat":"CUP_O_RU_Soldier_AT_VDV_EMR","medic":"CUP_O_RU_Medic_VDV_EMR","marksman":"CUP_O_RU_Soldier_Marksman_VDV_EMR","sniper":"CUP_O_RU_Sniper_VDV_EMR","aa":"CUP_O_RU_Soldier_AA_VDV_EMR","officer":"CUP_O_RU_Officer_VDV_EMR","engineer":"CUP_O_RU_Engineer_VDV_EMR","mg":"CUP_O_RU_Soldier_MG_VDV_EMR"}},
+   {"i":"vdv","n":"VDV","z":null,"c":13,"r":{"sl":"CUP_O_RU_Soldier_SL_VDV","tl":"CUP_O_RU_Soldier_TL_VDV","rifle":"CUP_O_RU_Soldier_VDV","ar":"CUP_O_RU_Soldier_AR_VDV","gl":"CUP_O_RU_Soldier_GL_VDV","lat":"CUP_O_RU_Soldier_AT_VDV","medic":"CUP_O_RU_Medic_VDV","marksman":"CUP_O_RU_Soldier_Marksman_VDV","sniper":"CUP_O_RU_Sniper_VDV","aa":"CUP_O_RU_Soldier_AA_VDV","officer":"CUP_O_RU_Officer_VDV","engineer":"CUP_O_RU_Engineer_VDV","mg":"CUP_O_RU_Soldier_MG_VDV"}},
+   {"i":"msv_vsr_93","n":"MSV VSR-93","z":null,"c":11,"r":{"sl":"CUP_O_RU_Soldier_SL_MSV_VSR93","tl":"CUP_O_RU_Soldier_TL_MSV_VSR93","rifle":"CUP_O_RU_Soldier_MSV_VSR93","ar":"CUP_O_RU_Soldier_AR_MSV_VSR93","gl":"CUP_O_RU_Soldier_GL_MSV_VSR93","lat":"CUP_O_RU_Soldier_AT_MSV_VSR93","medic":"CUP_O_RU_Soldier_Medic_MSV_VSR93","marksman":"CUP_O_RU_Soldier_Marksman_MSV_VSR93","aa":"CUP_O_RU_Soldier_AA_MSV_VSR93","engineer":"CUP_O_RU_Soldier_Exp_MSV_VSR93","mg":"CUP_O_RU_Soldier_MG_MSV_VSR93","officer":"CUP_O_RU_Soldier_SL_MSV_VSR93","sniper":"CUP_O_RU_Soldier_Marksman_MSV_VSR93"}}
+  ],
+  a:{"CUP_O_RU_Soldier_SL":[2],"CUP_O_RU_Soldier_TL":[2],"CUP_O_RU_Soldier":[2],"CUP_O_RU_Soldier_AR":[2],"CUP_O_RU_Soldier_GL":[2],"CUP_O_RU_Soldier_AT":[2],"CUP_O_RU_Medic":[2],"CUP_O_RU_Soldier_Marksman":[2],"CUP_O_RU_Sniper":[2],"CUP_O_RU_Soldier_AA":[2],"CUP_O_RU_Officer":[2],"CUP_O_RU_Engineer":[2],"CUP_O_RU_Soldier_MG":[2],"CUP_O_RU_Soldier_SL_EMR":[2],"CUP_O_RU_Soldier_TL_EMR":[2],"CUP_O_RU_Soldier_EMR":[2],"CUP_O_RU_Soldier_AR_EMR":[2],"CUP_O_RU_Soldier_GL_EMR":[2],"CUP_O_RU_Soldier_AT_EMR":[2],"CUP_O_RU_Medic_EMR":[2],"CUP_O_RU_Soldier_Marksman_EMR":[2],"CUP_O_RU_Sniper_EMR":[2],"CUP_O_RU_Soldier_AA_EMR":[2],"CUP_O_RU_Officer_EMR":[2],"CUP_O_RU_Engineer_EMR":[2],"CUP_O_RU_Soldier_MG_EMR":[2],"CUP_O_RU_Soldier_SL_VDV_EMR":[2],"CUP_O_RU_Soldier_TL_VDV_EMR":[2],"CUP_O_RU_Soldier_VDV_EMR":[2],"CUP_O_RU_Soldier_AR_VDV_EMR":[2],"CUP_O_RU_Soldier_GL_VDV_EMR":[2],"CUP_O_RU_Soldier_AT_VDV_EMR":[2],"CUP_O_RU_Medic_VDV_EMR":[2],"CUP_O_RU_Soldier_Marksman_VDV_EMR":[2],"CUP_O_RU_Sniper_VDV_EMR":[2],"CUP_O_RU_Soldier_AA_VDV_EMR":[2],"CUP_O_RU_Officer_VDV_EMR":[2],"CUP_O_RU_Engineer_VDV_EMR":[2],"CUP_O_RU_Soldier_MG_VDV_EMR":[2],"CUP_O_RU_Soldier_SL_VDV":[2],"CUP_O_RU_Soldier_TL_VDV":[2],"CUP_O_RU_Soldier_VDV":[2],"CUP_O_RU_Soldier_AR_VDV":[2],"CUP_O_RU_Soldier_GL_VDV":[2],"CUP_O_RU_Soldier_AT_VDV":[2],"CUP_O_RU_Medic_VDV":[2],"CUP_O_RU_Soldier_Marksman_VDV":[2],"CUP_O_RU_Sniper_VDV":[2],"CUP_O_RU_Soldier_AA_VDV":[2],"CUP_O_RU_Officer_VDV":[2],"CUP_O_RU_Engineer_VDV":[2],"CUP_O_RU_Soldier_MG_VDV":[2],"CUP_O_RU_Soldier_SL_MSV_VSR93":[2],"CUP_O_RU_Soldier_TL_MSV_VSR93":[2],"CUP_O_RU_Soldier_MSV_VSR93":[2],"CUP_O_RU_Soldier_AR_MSV_VSR93":[2],"CUP_O_RU_Soldier_GL_MSV_VSR93":[2],"CUP_O_RU_Soldier_AT_MSV_VSR93":[2],"CUP_O_RU_Soldier_Medic_MSV_VSR93":[2],"CUP_O_RU_Soldier_Marksman_MSV_VSR93":[2],"CUP_O_RU_Soldier_AA_MSV_VSR93":[2],"CUP_O_RU_Soldier_Exp_MSV_VSR93":[2],"CUP_O_RU_Soldier_MG_MSV_VSR93":[2]}},
  {k:"EAST|CUP_O_RUS_M",s:"East",n:"Russian Army (Modern)",t:"Russian Army (Modern)",m:"cup",c:11,
-  r:{"sl":"CUP_O_RUS_M_Soldier_SL_VKPO_Desert","tl":"CUP_O_RUS_M_Recon_TL_Gorka_EMR","rifle":"CUP_O_RUS_M_Soldier_VKPO_Desert","ar":"CUP_O_RUS_M_Recon_MG_Gorka_EMR","gl":"CUP_O_RUS_M_Recon_GL_Gorka_EMR","lat":"CUP_O_RUS_M_Recon_LAT_Gorka_EMR","medic":"CUP_O_RUS_M_Soldier_Medic_VKPO_Desert","marksman":"CUP_O_RUS_M_Recon_Marksman_Gorka_EMR","aa":"CUP_O_RUS_M_Soldier_AA_VKPO_Desert","engineer":"CUP_O_RUS_M_Soldier_Exp_VKPO_Desert","mg":"CUP_O_RUS_M_Soldier_MG_VKPO_Desert","officer":"CUP_O_RUS_M_Soldier_SL_VKPO_Desert","sniper":"CUP_O_RUS_M_Recon_Marksman_Gorka_EMR"},
-  a:{"CUP_O_RUS_M_Soldier_SL_VKPO_Desert":[3],"CUP_O_RUS_M_Recon_TL_Gorka_EMR":[3],"CUP_O_RUS_M_Soldier_VKPO_Desert":[3],"CUP_O_RUS_M_Recon_MG_Gorka_EMR":[3],"CUP_O_RUS_M_Recon_GL_Gorka_EMR":[3],"CUP_O_RUS_M_Recon_LAT_Gorka_EMR":[3],"CUP_O_RUS_M_Soldier_Medic_VKPO_Desert":[3],"CUP_O_RUS_M_Recon_Marksman_Gorka_EMR":[3],"CUP_O_RUS_M_Soldier_AA_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_Exp_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_MG_VKPO_Desert":[3]}},
+  r:{"sl":"CUP_O_RUS_M_Soldier_SL_VKPO_Summer","tl":"CUP_O_RUS_M_Soldier_TL_VKPO_Summer","rifle":"CUP_O_RUS_M_Soldier_VKPO_Summer","ar":"CUP_O_RUS_M_Soldier_AR_VKPO_Summer","gl":"CUP_O_RUS_M_Soldier_GL_VKPO_Summer","lat":"CUP_O_RUS_M_Soldier_AT_VKPO_Summer","medic":"CUP_O_RUS_M_Soldier_Medic_VKPO_Summer","marksman":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Summer","aa":"CUP_O_RUS_M_Soldier_AA_VKPO_Summer","engineer":"CUP_O_RUS_M_Soldier_Exp_VKPO_Summer","mg":"CUP_O_RUS_M_Soldier_MG_VKPO_Summer","officer":"CUP_O_RUS_M_Soldier_SL_VKPO_Summer","sniper":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Summer"},
+  v:[
+   {"i":"vkpo_summer","n":"VKPO Summer","z":"woodland","c":11,"r":{"sl":"CUP_O_RUS_M_Soldier_SL_VKPO_Summer","tl":"CUP_O_RUS_M_Soldier_TL_VKPO_Summer","rifle":"CUP_O_RUS_M_Soldier_VKPO_Summer","ar":"CUP_O_RUS_M_Soldier_AR_VKPO_Summer","gl":"CUP_O_RUS_M_Soldier_GL_VKPO_Summer","lat":"CUP_O_RUS_M_Soldier_AT_VKPO_Summer","medic":"CUP_O_RUS_M_Soldier_Medic_VKPO_Summer","marksman":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Summer","aa":"CUP_O_RUS_M_Soldier_AA_VKPO_Summer","engineer":"CUP_O_RUS_M_Soldier_Exp_VKPO_Summer","mg":"CUP_O_RUS_M_Soldier_MG_VKPO_Summer","officer":"CUP_O_RUS_M_Soldier_SL_VKPO_Summer","sniper":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Summer"}},
+   {"i":"ratnik_autumn","n":"Ratnik Autumn","z":"woodland","c":11,"r":{"sl":"CUP_O_RUS_M_Soldier_SL_Ratnik_Autumn","tl":"CUP_O_RUS_M_Soldier_TL_Ratnik_Autumn","rifle":"CUP_O_RUS_M_Soldier_Ratnik_Autumn","ar":"CUP_O_RUS_M_Soldier_AR_Ratnik_Autumn","gl":"CUP_O_RUS_M_Soldier_GL_Ratnik_Autumn","lat":"CUP_O_RUS_M_Soldier_AT_Ratnik_Autumn","medic":"CUP_O_RUS_M_Soldier_Medic_Ratnik_Autumn","marksman":"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Autumn","aa":"CUP_O_RUS_M_Soldier_AA_Ratnik_Autumn","engineer":"CUP_O_RUS_M_Soldier_Exp_Ratnik_Autumn","mg":"CUP_O_RUS_M_Soldier_MG_Ratnik_Autumn","officer":"CUP_O_RUS_M_Soldier_SL_Ratnik_Autumn","sniper":"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Autumn"}},
+   {"i":"ratnik_summer","n":"Ratnik Summer","z":"woodland","c":11,"r":{"sl":"CUP_O_RUS_M_Soldier_SL_Ratnik_Summer","tl":"CUP_O_RUS_M_Soldier_TL_Ratnik_Summer","rifle":"CUP_O_RUS_M_Soldier_Ratnik_Summer","ar":"CUP_O_RUS_M_Soldier_AR_Ratnik_Summer","gl":"CUP_O_RUS_M_Soldier_GL_Ratnik_Summer","lat":"CUP_O_RUS_M_Soldier_AT_Ratnik_Summer","medic":"CUP_O_RUS_M_Soldier_Medic_Ratnik_Summer","marksman":"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Summer","aa":"CUP_O_RUS_M_Soldier_AA_Ratnik_Summer","engineer":"CUP_O_RUS_M_Soldier_Exp_Ratnik_Summer","mg":"CUP_O_RUS_M_Soldier_MG_Ratnik_Summer","officer":"CUP_O_RUS_M_Soldier_SL_Ratnik_Summer","sniper":"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Summer"}},
+   {"i":"vkpo_desert","n":"VKPO Desert","z":"arid","c":11,"r":{"sl":"CUP_O_RUS_M_Soldier_SL_VKPO_Desert","tl":"CUP_O_RUS_M_Soldier_TL_VKPO_Desert","rifle":"CUP_O_RUS_M_Soldier_VKPO_Desert","ar":"CUP_O_RUS_M_Soldier_AR_VKPO_Desert","gl":"CUP_O_RUS_M_Soldier_GL_VKPO_Desert","lat":"CUP_O_RUS_M_Soldier_AT_VKPO_Desert","medic":"CUP_O_RUS_M_Soldier_Medic_VKPO_Desert","marksman":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Desert","aa":"CUP_O_RUS_M_Soldier_AA_VKPO_Desert","engineer":"CUP_O_RUS_M_Soldier_Exp_VKPO_Desert","mg":"CUP_O_RUS_M_Soldier_MG_VKPO_Desert","officer":"CUP_O_RUS_M_Soldier_SL_VKPO_Desert","sniper":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Desert"}},
+   {"i":"ratnik_winter","n":"Ratnik Winter","z":"winter","c":11,"r":{"sl":"CUP_O_RUS_M_Soldier_SL_Ratnik_Winter","tl":"CUP_O_RUS_M_Soldier_TL_Ratnik_Winter","rifle":"CUP_O_RUS_M_Soldier_Ratnik_Winter","ar":"CUP_O_RUS_M_Soldier_AR_Ratnik_Winter","gl":"CUP_O_RUS_M_Soldier_GL_Ratnik_Winter","lat":"CUP_O_RUS_M_Soldier_AT_Ratnik_Winter","medic":"CUP_O_RUS_M_Soldier_Medic_Ratnik_Winter","marksman":"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Winter","aa":"CUP_O_RUS_M_Soldier_AA_Ratnik_Winter","engineer":"CUP_O_RUS_M_Soldier_Exp_Ratnik_Winter","mg":"CUP_O_RUS_M_Soldier_MG_Ratnik_Winter","officer":"CUP_O_RUS_M_Soldier_SL_Ratnik_Winter","sniper":"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Winter"}},
+   {"i":"vkpo_winter","n":"VKPO Winter","z":"winter","c":11,"r":{"sl":"CUP_O_RUS_M_Soldier_SL_VKPO_Winter","tl":"CUP_O_RUS_M_Soldier_TL_VKPO_Winter","rifle":"CUP_O_RUS_M_Soldier_VKPO_Winter","ar":"CUP_O_RUS_M_Soldier_AR_VKPO_Winter","gl":"CUP_O_RUS_M_Soldier_GL_VKPO_Winter","lat":"CUP_O_RUS_M_Soldier_AT_VKPO_Winter","medic":"CUP_O_RUS_M_Soldier_Medic_VKPO_Winter","marksman":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Winter","aa":"CUP_O_RUS_M_Soldier_AA_VKPO_Winter","engineer":"CUP_O_RUS_M_Soldier_Exp_VKPO_Winter","mg":"CUP_O_RUS_M_Soldier_MG_VKPO_Winter","officer":"CUP_O_RUS_M_Soldier_SL_VKPO_Winter","sniper":"CUP_O_RUS_M_Soldier_Marksman_VKPO_Winter"}}
+  ],
+  a:{"CUP_O_RUS_M_Soldier_SL_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_TL_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_AR_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_GL_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_AT_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_Medic_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_Marksman_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_AA_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_Exp_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_MG_VKPO_Summer":[3],"CUP_O_RUS_M_Soldier_SL_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_TL_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_AR_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_GL_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_AT_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_Medic_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_AA_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_Exp_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_MG_Ratnik_Autumn":[3],"CUP_O_RUS_M_Soldier_SL_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_TL_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_AR_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_GL_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_AT_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_Medic_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_AA_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_Exp_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_MG_Ratnik_Summer":[3],"CUP_O_RUS_M_Soldier_SL_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_TL_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_AR_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_GL_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_AT_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_Medic_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_Marksman_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_AA_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_Exp_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_MG_VKPO_Desert":[3],"CUP_O_RUS_M_Soldier_SL_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_TL_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_AR_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_GL_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_AT_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_Medic_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_Marksman_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_AA_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_Exp_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_MG_Ratnik_Winter":[3],"CUP_O_RUS_M_Soldier_SL_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_TL_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_AR_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_GL_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_AT_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_Medic_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_Marksman_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_AA_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_Exp_VKPO_Winter":[3],"CUP_O_RUS_M_Soldier_MG_VKPO_Winter":[3]}},
  {k:"EAST|CUP_O_SLA",s:"East",n:"SLA",t:"SLA",m:"cup",c:12,
   r:{"sl":"CUP_O_SLA_Soldier_SL","tl":"CUP_O_SLA_SpecOps_TL","rifle":"CUP_O_SLA_Soldier","ar":"CUP_O_SLA_Soldier_AR","gl":"CUP_O_SLA_Soldier_GL","lat":"CUP_O_SLA_Soldier_AT","medic":"CUP_O_SLA_Medic","sniper":"CUP_O_SLA_Sniper","aa":"CUP_O_SLA_Soldier_AA","officer":"CUP_O_SLA_Officer","engineer":"CUP_O_SLA_Engineer","mg":"CUP_O_SLA_Soldier_MG","marksman":"CUP_O_SLA_Sniper"},
-  a:{"CUP_O_SLA_Soldier_SL":[4],"CUP_O_SLA_SpecOps_TL":[4],"CUP_O_SLA_Soldier":[4],"CUP_O_SLA_Soldier_AR":[4],"CUP_O_SLA_Soldier_GL":[4],"CUP_O_SLA_Soldier_AT":[4],"CUP_O_SLA_Medic":[4],"CUP_O_SLA_Sniper":[4],"CUP_O_SLA_Soldier_AA":[4],"CUP_O_SLA_Officer":[4],"CUP_O_SLA_Engineer":[4],"CUP_O_SLA_Soldier_MG":[4]}},
+  v:[
+   {"i":"standard","n":"Standard","z":null,"c":12,"r":{"sl":"CUP_O_SLA_Soldier_SL","tl":"CUP_O_SLA_SpecOps_TL","rifle":"CUP_O_SLA_Soldier","ar":"CUP_O_SLA_Soldier_AR","gl":"CUP_O_SLA_Soldier_GL","lat":"CUP_O_SLA_Soldier_AT","medic":"CUP_O_SLA_Medic","sniper":"CUP_O_SLA_Sniper","aa":"CUP_O_SLA_Soldier_AA","officer":"CUP_O_SLA_Officer","engineer":"CUP_O_SLA_Engineer","mg":"CUP_O_SLA_Soldier_MG","marksman":"CUP_O_SLA_Sniper"}},
+   {"i":"desert","n":"Desert","z":"arid","c":11,"r":{"sl":"CUP_O_SLA_Soldier_SL_desert","rifle":"CUP_O_SLA_soldier_desert","ar":"CUP_O_SLA_Soldier_AR_desert","gl":"CUP_O_SLA_Soldier_GL_desert","lat":"CUP_O_SLA_Soldier_AT_desert","medic":"CUP_O_SLA_Medic_desert","sniper":"CUP_O_SLA_Sniper_desert","aa":"CUP_O_SLA_Soldier_AA_desert","officer":"CUP_O_SLA_Officer_desert","engineer":"CUP_O_SLA_Engineer_desert","mg":"CUP_O_SLA_Soldier_MG_desert","tl":"CUP_O_SLA_Soldier_SL_desert","marksman":"CUP_O_SLA_Sniper_desert"}},
+   {"i":"militia","n":"Militia","z":null,"c":9,"r":{"sl":"CUP_O_SLA_Soldier_SL_militia","rifle":"CUP_O_SLA_Soldier_militia","gl":"CUP_O_SLA_Soldier_GL_militia","lat":"CUP_O_SLA_Soldier_AT_militia","medic":"CUP_O_SLA_Medic_militia","aa":"CUP_O_SLA_Soldier_AA_militia","officer":"CUP_O_SLA_Officer_militia","engineer":"CUP_O_SLA_Engineer_militia","mg":"CUP_O_SLA_Soldier_MG_militia","tl":"CUP_O_SLA_Soldier_SL_militia","ar":"CUP_O_SLA_Soldier_MG_militia"}},
+   {"i":"urban","n":"Urban","z":"urban","c":11,"r":{"sl":"CUP_O_SLA_Soldier_SL_urban","rifle":"CUP_O_SLA_Soldier_urban","ar":"CUP_O_SLA_Soldier_AR_urban","gl":"CUP_O_SLA_Soldier_GL_urban","lat":"CUP_O_SLA_Soldier_AT_urban","medic":"CUP_O_SLA_Medic_urban","sniper":"CUP_O_SLA_Sniper_urban","aa":"CUP_O_SLA_Soldier_AA_urban","officer":"CUP_O_SLA_Officer_urban","engineer":"CUP_O_SLA_Engineer_urban","mg":"CUP_O_SLA_Soldier_MG_urban","tl":"CUP_O_SLA_Soldier_SL_urban","marksman":"CUP_O_SLA_Sniper_urban"}}
+  ],
+  a:{"CUP_O_SLA_Soldier_SL":[4],"CUP_O_SLA_SpecOps_TL":[4],"CUP_O_SLA_Soldier":[4],"CUP_O_SLA_Soldier_AR":[4],"CUP_O_SLA_Soldier_GL":[4],"CUP_O_SLA_Soldier_AT":[4],"CUP_O_SLA_Medic":[4],"CUP_O_SLA_Sniper":[4],"CUP_O_SLA_Soldier_AA":[4],"CUP_O_SLA_Officer":[4],"CUP_O_SLA_Engineer":[4],"CUP_O_SLA_Soldier_MG":[4],"CUP_O_SLA_Soldier_SL_desert":[4],"CUP_O_SLA_soldier_desert":[4],"CUP_O_SLA_Soldier_AR_desert":[4],"CUP_O_SLA_Soldier_GL_desert":[4],"CUP_O_SLA_Soldier_AT_desert":[4],"CUP_O_SLA_Medic_desert":[4],"CUP_O_SLA_Sniper_desert":[4],"CUP_O_SLA_Soldier_AA_desert":[4],"CUP_O_SLA_Officer_desert":[4],"CUP_O_SLA_Engineer_desert":[4],"CUP_O_SLA_Soldier_MG_desert":[4],"CUP_O_SLA_Soldier_SL_militia":[4],"CUP_O_SLA_Soldier_militia":[4],"CUP_O_SLA_Soldier_GL_militia":[4],"CUP_O_SLA_Soldier_AT_militia":[4],"CUP_O_SLA_Medic_militia":[4],"CUP_O_SLA_Soldier_AA_militia":[4],"CUP_O_SLA_Officer_militia":[4],"CUP_O_SLA_Engineer_militia":[4],"CUP_O_SLA_Soldier_MG_militia":[4],"CUP_O_SLA_Soldier_SL_urban":[4],"CUP_O_SLA_Soldier_urban":[4],"CUP_O_SLA_Soldier_AR_urban":[4],"CUP_O_SLA_Soldier_GL_urban":[4],"CUP_O_SLA_Soldier_AT_urban":[4],"CUP_O_SLA_Medic_urban":[4],"CUP_O_SLA_Sniper_urban":[4],"CUP_O_SLA_Soldier_AA_urban":[4],"CUP_O_SLA_Officer_urban":[4],"CUP_O_SLA_Engineer_urban":[4],"CUP_O_SLA_Soldier_MG_urban":[4]}},
  {k:"EAST|CUP_O_TK",s:"East",n:"Takistani Army",t:"Takistani Army",m:"cup",c:13,
   r:{"sl":"CUP_O_TK_Soldier_SL","tl":"CUP_O_TK_SpecOps_TL","rifle":"CUP_O_TK_Soldier","ar":"CUP_O_TK_Soldier_AR","gl":"CUP_O_TK_Soldier_GL","lat":"CUP_O_TK_Soldier_AT","medic":"CUP_O_TK_Medic","marksman":"CUP_O_TK_Soldier_M","sniper":"CUP_O_TK_Sniper","aa":"CUP_O_TK_Soldier_AA","officer":"CUP_O_TK_Officer","engineer":"CUP_O_TK_Engineer","mg":"CUP_O_TK_Soldier_MG"},
   a:{"CUP_O_TK_Soldier_SL":[5],"CUP_O_TK_SpecOps_TL":[5],"CUP_O_TK_Soldier":[5],"CUP_O_TK_Soldier_AR":[5],"CUP_O_TK_Soldier_GL":[5],"CUP_O_TK_Soldier_AT":[5],"CUP_O_TK_Medic":[5],"CUP_O_TK_Soldier_M":[5],"CUP_O_TK_Sniper":[5],"CUP_O_TK_Soldier_AA":[5],"CUP_O_TK_Officer":[5],"CUP_O_TK_Engineer":[5],"CUP_O_TK_Soldier_MG":[5]}},
@@ -2597,12 +2626,20 @@ var FACTION_DATA = [
  {k:"EAST|cwr3_faction_vmf",s:"East",n:"Naval Infantry",t:"Naval Infantry",m:"cwr3",c:13,
   r:{"sl":"cwr3_o_vmf_soldier_sl","tl":"cwr3_o_vmf_soldier_tl","rifle":"cwr3_o_vmf_soldier","ar":"cwr3_o_vmf_soldier_ar","gl":"cwr3_o_vmf_soldier_gl","lat":"cwr3_o_vmf_soldier_at_at4","medic":"cwr3_o_vmf_soldier_medic","marksman":"cwr3_o_vmf_soldier_marksman","sniper":"cwr3_o_vmf_soldier_sniper","aa":"cwr3_o_vmf_soldier_aa_igla","officer":"cwr3_o_vmf_officer","engineer":"cwr3_o_vmf_soldier_sapper","mg":"cwr3_o_vmf_soldier_mg"},
   a:{"cwr3_o_vmf_soldier_sl":[10],"cwr3_o_vmf_soldier_tl":[10],"cwr3_o_vmf_soldier":[10],"cwr3_o_vmf_soldier_ar":[10],"cwr3_o_vmf_soldier_gl":[10],"cwr3_o_vmf_soldier_at_at4":[10],"cwr3_o_vmf_soldier_medic":[10],"cwr3_o_vmf_soldier_marksman":[10],"cwr3_o_vmf_soldier_sniper":[10],"cwr3_o_vmf_soldier_aa_igla":[10],"cwr3_o_vmf_officer":[10],"cwr3_o_vmf_soldier_sapper":[10],"cwr3_o_vmf_soldier_mg":[10]}},
- {k:"EAST|gm_fc_gc",s:"East",n:"NVA",t:"NVA",m:"gm",c:9,
-  r:{"sl":"gm_gc_army_squadleader_mpiak74n_80_str","rifle":"gm_gc_army_sf_rifleman_pm63_80_str","lat":"gm_gc_army_antitank_mpiak74n_rpg7_80_str","medic":"gm_gc_army_medic_mpiak74n_80_str","marksman":"gm_gc_army_marksman_svd_80_str","aa":"gm_gc_army_sf_antiair_pm63_9k32m_80_str","officer":"gm_gc_army_officer_80_gry","engineer":"gm_gc_army_engineer_mpiaks74n_80_str","mg":"gm_gc_army_machinegunner_pk_80_str","tl":"gm_gc_army_squadleader_mpiak74n_80_str","ar":"gm_gc_army_machinegunner_pk_80_str","sniper":"gm_gc_army_marksman_svd_80_str","gl":"gm_gc_army_sf_rifleman_pm63_80_str"},
-  a:{"gm_gc_army_squadleader_mpiak74n_80_str":[11],"gm_gc_army_sf_rifleman_pm63_80_str":[11],"gm_gc_army_antitank_mpiak74n_rpg7_80_str":[11],"gm_gc_army_medic_mpiak74n_80_str":[11],"gm_gc_army_marksman_svd_80_str":[11],"gm_gc_army_sf_antiair_pm63_9k32m_80_str":[11],"gm_gc_army_officer_80_gry":[11],"gm_gc_army_engineer_mpiaks74n_80_str":[11],"gm_gc_army_machinegunner_pk_80_str":[11]}},
+ {k:"EAST|gm_fc_gc",s:"East",n:"NVA",t:"NVA",m:"gm",c:8,
+  r:{"sl":"gm_gc_army_squadleader_mpiak74n_80_str","rifle":"gm_gc_army_sf_rifleman_pm63_80_str","lat":"gm_gc_army_antitank_mpiak74n_rpg7_80_str","medic":"gm_gc_army_medic_mpiak74n_80_str","marksman":"gm_gc_army_marksman_svd_80_str","aa":"gm_gc_army_sf_antiair_pm63_9k32m_80_str","engineer":"gm_gc_army_engineer_mpiaks74n_80_str","mg":"gm_gc_army_machinegunner_pk_80_str","tl":"gm_gc_army_squadleader_mpiak74n_80_str","officer":"gm_gc_army_squadleader_mpiak74n_80_str","ar":"gm_gc_army_machinegunner_pk_80_str","sniper":"gm_gc_army_marksman_svd_80_str","gl":"gm_gc_army_sf_rifleman_pm63_80_str"},
+  v:[
+   {"i":"strichtarn","n":"Strichtarn","z":"woodland","c":8,"r":{"sl":"gm_gc_army_squadleader_mpiak74n_80_str","rifle":"gm_gc_army_sf_rifleman_pm63_80_str","lat":"gm_gc_army_antitank_mpiak74n_rpg7_80_str","medic":"gm_gc_army_medic_mpiak74n_80_str","marksman":"gm_gc_army_marksman_svd_80_str","aa":"gm_gc_army_sf_antiair_pm63_9k32m_80_str","engineer":"gm_gc_army_engineer_mpiaks74n_80_str","mg":"gm_gc_army_machinegunner_pk_80_str","tl":"gm_gc_army_squadleader_mpiak74n_80_str","officer":"gm_gc_army_squadleader_mpiak74n_80_str","ar":"gm_gc_army_machinegunner_pk_80_str","sniper":"gm_gc_army_marksman_svd_80_str","gl":"gm_gc_army_sf_rifleman_pm63_80_str"}},
+   {"i":"winter","n":"Winter","z":"winter","c":9,"r":{"sl":"gm_gc_army_squadleader_mpiak74n_80_win","rifle":"gm_gc_army_sf_rifleman_pm63_80_win","lat":"gm_gc_army_antitank_mpiak74n_rpg7_80_win","medic":"gm_gc_army_medic_mpiak74n_80_win","marksman":"gm_gc_army_marksman_svd_80_win","aa":"gm_gc_army_sf_antiair_pm63_9k32m_80_win","officer":"gm_gc_army_officer_pm_80_win","engineer":"gm_gc_army_engineer_mpiaks74n_80_win","mg":"gm_gc_army_machinegunner_pk_80_win","tl":"gm_gc_army_squadleader_mpiak74n_80_win","ar":"gm_gc_army_machinegunner_pk_80_win","sniper":"gm_gc_army_marksman_svd_80_win","gl":"gm_gc_army_sf_rifleman_pm63_80_win"}}
+  ],
+  a:{"gm_gc_army_squadleader_mpiak74n_80_str":[11],"gm_gc_army_sf_rifleman_pm63_80_str":[11],"gm_gc_army_antitank_mpiak74n_rpg7_80_str":[11],"gm_gc_army_medic_mpiak74n_80_str":[11],"gm_gc_army_marksman_svd_80_str":[11],"gm_gc_army_sf_antiair_pm63_9k32m_80_str":[11],"gm_gc_army_engineer_mpiaks74n_80_str":[11],"gm_gc_army_machinegunner_pk_80_str":[11],"gm_gc_army_squadleader_mpiak74n_80_win":[11],"gm_gc_army_sf_rifleman_pm63_80_win":[11],"gm_gc_army_antitank_mpiak74n_rpg7_80_win":[11],"gm_gc_army_medic_mpiak74n_80_win":[11],"gm_gc_army_marksman_svd_80_win":[11],"gm_gc_army_sf_antiair_pm63_9k32m_80_win":[11],"gm_gc_army_officer_pm_80_win":[11],"gm_gc_army_engineer_mpiaks74n_80_win":[11],"gm_gc_army_machinegunner_pk_80_win":[11]}},
  {k:"EAST|gm_fc_pl",s:"East",n:"Polish Army",t:"Polish Army",m:"gm",c:10,
-  r:{"sl":"gm_pl_army_squadleader_akm_80_win","rifle":"gm_pl_army_rifleman_akm_80_win","gl":"gm_pl_army_grenadier_pallad_d_80_win","lat":"gm_pl_army_antitank_akm_rpg7_80_win","medic":"gm_pl_army_medic_akm_80_win","marksman":"gm_pl_army_marksman_svd_80_win","aa":"gm_pl_army_antiair_akm_9k32m_80_win","officer":"gm_pl_army_officer_pm_80_win","engineer":"gm_pl_army_engineer_akm_80_win","mg":"gm_pl_army_machinegunner_pk_80_win","tl":"gm_pl_army_squadleader_akm_80_win","ar":"gm_pl_army_machinegunner_pk_80_win","sniper":"gm_pl_army_marksman_svd_80_win"},
-  a:{"gm_pl_army_squadleader_akm_80_win":[12],"gm_pl_army_rifleman_akm_80_win":[12],"gm_pl_army_grenadier_pallad_d_80_win":[12],"gm_pl_army_antitank_akm_rpg7_80_win":[12],"gm_pl_army_medic_akm_80_win":[12],"gm_pl_army_marksman_svd_80_win":[12],"gm_pl_army_antiair_akm_9k32m_80_win":[12],"gm_pl_army_officer_pm_80_win":[12],"gm_pl_army_engineer_akm_80_win":[12],"gm_pl_army_machinegunner_pk_80_win":[12]}},
+  r:{"sl":"gm_pl_army_squadleader_akm_80_moro","rifle":"gm_pl_army_rifleman_akm_80_moro","gl":"gm_pl_army_grenadier_pallad_d_80_moro","lat":"gm_pl_army_antitank_akm_rpg7_80_moro","medic":"gm_pl_army_medic_akm_80_moro","marksman":"gm_pl_army_marksman_svd_80_moro","aa":"gm_pl_army_antiair_akm_9k32m_80_moro","officer":"gm_pl_army_officer_pm_80_moro","engineer":"gm_pl_army_engineer_akm_80_moro","mg":"gm_pl_army_machinegunner_pk_80_moro","tl":"gm_pl_army_squadleader_akm_80_moro","ar":"gm_pl_army_machinegunner_pk_80_moro","sniper":"gm_pl_army_marksman_svd_80_moro"},
+  v:[
+   {"i":"moro","n":"Moro","z":"woodland","c":10,"r":{"sl":"gm_pl_army_squadleader_akm_80_moro","rifle":"gm_pl_army_rifleman_akm_80_moro","gl":"gm_pl_army_grenadier_pallad_d_80_moro","lat":"gm_pl_army_antitank_akm_rpg7_80_moro","medic":"gm_pl_army_medic_akm_80_moro","marksman":"gm_pl_army_marksman_svd_80_moro","aa":"gm_pl_army_antiair_akm_9k32m_80_moro","officer":"gm_pl_army_officer_pm_80_moro","engineer":"gm_pl_army_engineer_akm_80_moro","mg":"gm_pl_army_machinegunner_pk_80_moro","tl":"gm_pl_army_squadleader_akm_80_moro","ar":"gm_pl_army_machinegunner_pk_80_moro","sniper":"gm_pl_army_marksman_svd_80_moro"}},
+   {"i":"winter","n":"Winter","z":"winter","c":10,"r":{"sl":"gm_pl_army_squadleader_akm_80_win","rifle":"gm_pl_army_rifleman_akm_80_win","gl":"gm_pl_army_grenadier_pallad_d_80_win","lat":"gm_pl_army_antitank_akm_rpg7_80_win","medic":"gm_pl_army_medic_akm_80_win","marksman":"gm_pl_army_marksman_svd_80_win","aa":"gm_pl_army_antiair_akm_9k32m_80_win","officer":"gm_pl_army_officer_pm_80_win","engineer":"gm_pl_army_engineer_akm_80_win","mg":"gm_pl_army_machinegunner_pk_80_win","tl":"gm_pl_army_squadleader_akm_80_win","ar":"gm_pl_army_machinegunner_pk_80_win","sniper":"gm_pl_army_marksman_svd_80_win"}}
+  ],
+  a:{"gm_pl_army_squadleader_akm_80_moro":[12],"gm_pl_army_rifleman_akm_80_moro":[12],"gm_pl_army_grenadier_pallad_d_80_moro":[12],"gm_pl_army_antitank_akm_rpg7_80_moro":[12],"gm_pl_army_medic_akm_80_moro":[12],"gm_pl_army_marksman_svd_80_moro":[12],"gm_pl_army_antiair_akm_9k32m_80_moro":[12],"gm_pl_army_officer_pm_80_moro":[12],"gm_pl_army_engineer_akm_80_moro":[12],"gm_pl_army_machinegunner_pk_80_moro":[12],"gm_pl_army_squadleader_akm_80_win":[12],"gm_pl_army_rifleman_akm_80_win":[12],"gm_pl_army_grenadier_pallad_d_80_win":[12],"gm_pl_army_antitank_akm_rpg7_80_win":[12],"gm_pl_army_medic_akm_80_win":[12],"gm_pl_army_marksman_svd_80_win":[12],"gm_pl_army_antiair_akm_9k32m_80_win":[12],"gm_pl_army_officer_pm_80_win":[12],"gm_pl_army_engineer_akm_80_win":[12],"gm_pl_army_machinegunner_pk_80_win":[12]}},
  {k:"EAST|O_CAM",s:"East",n:"Khmer Rouge",t:"Khmer Rouge",m:"sog",c:9,
   r:{"sl":"vn_o_men_kr_70_21","rifle":"vn_o_men_kr_70_02","ar":"vn_o_men_kr_70_11","gl":"vn_o_men_kr_70_07","medic":"vn_o_men_kr_70_08","marksman":"vn_o_men_kr_70_10","officer":"vn_o_men_kr_70_01","engineer":"vn_o_men_kr_70_09","mg":"vn_o_men_kr_75_11","tl":"vn_o_men_kr_70_21","sniper":"vn_o_men_kr_70_10"},
   a:{"vn_o_men_kr_70_21":[13],"vn_o_men_kr_70_02":[13],"vn_o_men_kr_70_11":[13],"vn_o_men_kr_70_07":[13],"vn_o_men_kr_70_08":[13],"vn_o_men_kr_70_10":[13],"vn_o_men_kr_70_01":[13],"vn_o_men_kr_70_09":[13],"vn_o_men_kr_75_11":[13]}},
@@ -2632,16 +2669,31 @@ var FACTION_DATA = [
   a:{"CUP_I_GUE_Soldier_AKM":[22],"CUP_I_GUE_Soldier_AR":[22],"CUP_I_GUE_Soldier_GL":[22],"CUP_I_GUE_Soldier_AT":[22],"CUP_I_GUE_Medic":[22],"CUP_I_GUE_Sniper":[22],"CUP_I_GUE_Soldier_AA":[22],"CUP_I_GUE_Officer":[22],"CUP_I_GUE_Engineer":[22],"CUP_I_GUE_Soldier_MG":[22]}},
  {k:"GUER|CUP_I_PMC_ION",s:"Independent",n:"ION PMC",t:"ION PMC",m:"cup",c:8,
   r:{"rifle":"CUP_I_PMC_Soldier","gl":"CUP_I_PMC_Soldier_GL","lat":"CUP_I_PMC_Soldier_AT","medic":"CUP_I_PMC_Medic","marksman":"CUP_I_PMC_Sniper","sniper":"CUP_I_PMC_Sniper_KSVK","aa":"CUP_I_PMC_Soldier_AA","engineer":"CUP_I_PMC_Engineer"},
-  a:{"CUP_I_PMC_Soldier":[23],"CUP_I_PMC_Soldier_GL":[23],"CUP_I_PMC_Soldier_AT":[23],"CUP_I_PMC_Medic":[23],"CUP_I_PMC_Sniper":[23],"CUP_I_PMC_Sniper_KSVK":[23],"CUP_I_PMC_Soldier_AA":[23],"CUP_I_PMC_Engineer":[23]}},
+  v:[
+   {"i":"standard","n":"Standard","z":null,"c":8,"r":{"rifle":"CUP_I_PMC_Soldier","gl":"CUP_I_PMC_Soldier_GL","lat":"CUP_I_PMC_Soldier_AT","medic":"CUP_I_PMC_Medic","marksman":"CUP_I_PMC_Sniper","sniper":"CUP_I_PMC_Sniper_KSVK","aa":"CUP_I_PMC_Soldier_AA","engineer":"CUP_I_PMC_Engineer"}},
+   {"i":"winter","n":"Winter","z":"winter","c":8,"r":{"rifle":"CUP_I_PMC_Winter_Soldier","gl":"CUP_I_PMC_Winter_Soldier_GL","lat":"CUP_I_PMC_Winter_Soldier_AT","medic":"CUP_I_PMC_Winter_Medic","marksman":"CUP_I_PMC_Winter_Sniper","sniper":"CUP_I_PMC_Winter_Sniper_KSVK","aa":"CUP_I_PMC_Winter_Soldier_AA","engineer":"CUP_I_PMC_Winter_Engineer"}}
+  ],
+  a:{"CUP_I_PMC_Soldier":[23],"CUP_I_PMC_Soldier_GL":[23],"CUP_I_PMC_Soldier_AT":[23],"CUP_I_PMC_Medic":[23],"CUP_I_PMC_Sniper":[23],"CUP_I_PMC_Sniper_KSVK":[23],"CUP_I_PMC_Soldier_AA":[23],"CUP_I_PMC_Engineer":[23],"CUP_I_PMC_Winter_Soldier":[23],"CUP_I_PMC_Winter_Soldier_GL":[23],"CUP_I_PMC_Winter_Soldier_AT":[23],"CUP_I_PMC_Winter_Medic":[23],"CUP_I_PMC_Winter_Sniper":[23],"CUP_I_PMC_Winter_Sniper_KSVK":[23],"CUP_I_PMC_Winter_Soldier_AA":[23],"CUP_I_PMC_Winter_Engineer":[23]}},
  {k:"GUER|CUP_I_RACS",s:"Independent",n:"RACS",t:"RACS",m:"cup",c:12,
-  r:{"sl":"CUP_I_RACS_SL","rifle":"CUP_I_RACS_Soldier","ar":"CUP_I_RACS_AR","gl":"CUP_I_RACS_GL","lat":"CUP_I_RACS_Soldier_HAT","medic":"CUP_I_RACS_Medic","marksman":"CUP_I_RACS_M","sniper":"CUP_I_RACS_Sniper","aa":"CUP_I_RACS_Soldier_AA","officer":"CUP_I_RACS_Officer","engineer":"CUP_I_RACS_Engineer","mg":"CUP_I_RACS_MMG","tl":"CUP_I_RACS_SL"},
-  a:{"CUP_I_RACS_SL":[24],"CUP_I_RACS_Soldier":[24],"CUP_I_RACS_AR":[24],"CUP_I_RACS_GL":[24],"CUP_I_RACS_Soldier_HAT":[24],"CUP_I_RACS_Medic":[24],"CUP_I_RACS_M":[24],"CUP_I_RACS_Sniper":[24],"CUP_I_RACS_Soldier_AA":[24],"CUP_I_RACS_Officer":[24],"CUP_I_RACS_Engineer":[24],"CUP_I_RACS_MMG":[24]}},
+  r:{"sl":"CUP_I_RACS_SL_wdl","rifle":"CUP_I_RACS_Soldier_wdl","ar":"CUP_I_RACS_AR_wdl","gl":"CUP_I_RACS_GL_wdl","lat":"CUP_I_RACS_Soldier_HAT_wdl","medic":"CUP_I_RACS_Medic_wdl","marksman":"CUP_I_RACS_M_wdl","sniper":"CUP_I_RACS_Sniper_wdl","aa":"CUP_I_RACS_Soldier_AA_wdl","officer":"CUP_I_RACS_Officer_wdl","engineer":"CUP_I_RACS_Engineer_wdl","mg":"CUP_I_RACS_MMG_wdl","tl":"CUP_I_RACS_SL_wdl"},
+  v:[
+   {"i":"woodland","n":"Woodland","z":"woodland","c":12,"r":{"sl":"CUP_I_RACS_SL_wdl","rifle":"CUP_I_RACS_Soldier_wdl","ar":"CUP_I_RACS_AR_wdl","gl":"CUP_I_RACS_GL_wdl","lat":"CUP_I_RACS_Soldier_HAT_wdl","medic":"CUP_I_RACS_Medic_wdl","marksman":"CUP_I_RACS_M_wdl","sniper":"CUP_I_RACS_Sniper_wdl","aa":"CUP_I_RACS_Soldier_AA_wdl","officer":"CUP_I_RACS_Officer_wdl","engineer":"CUP_I_RACS_Engineer_wdl","mg":"CUP_I_RACS_MMG_wdl","tl":"CUP_I_RACS_SL_wdl"}},
+   {"i":"standard","n":"Standard","z":null,"c":12,"r":{"sl":"CUP_I_RACS_SL","rifle":"CUP_I_RACS_Soldier","ar":"CUP_I_RACS_AR","gl":"CUP_I_RACS_GL","lat":"CUP_I_RACS_Soldier_HAT","medic":"CUP_I_RACS_Medic","marksman":"CUP_I_RACS_M","sniper":"CUP_I_RACS_Sniper","aa":"CUP_I_RACS_Soldier_AA","officer":"CUP_I_RACS_Officer","engineer":"CUP_I_RACS_Engineer","mg":"CUP_I_RACS_MMG","tl":"CUP_I_RACS_SL"}},
+   {"i":"mechanized","n":"Mechanized","z":null,"c":12,"r":{"sl":"CUP_I_RACS_SL_Mech","rifle":"CUP_I_RACS_Soldier_Mech","ar":"CUP_I_RACS_AR_Mech","gl":"CUP_I_RACS_GL_Mech","lat":"CUP_I_RACS_Soldier_HAT_Mech","medic":"CUP_I_RACS_Medic_Mech","marksman":"CUP_I_RACS_M_Mech","sniper":"CUP_I_RACS_Sniper_Mech","aa":"CUP_I_RACS_Soldier_AA_Mech","officer":"CUP_I_RACS_Officer_Mech","engineer":"CUP_I_RACS_Engineer_Mech","mg":"CUP_I_RACS_MMG_Mech","tl":"CUP_I_RACS_SL_Mech"}},
+   {"i":"urban","n":"Urban","z":"urban","c":12,"r":{"sl":"CUP_I_RACS_SL_Urban","rifle":"CUP_I_RACS_Soldier_Urban","ar":"CUP_I_RACS_AR_Urban","gl":"CUP_I_RACS_GL_Urban","lat":"CUP_I_RACS_Soldier_HAT_Urban","medic":"CUP_I_RACS_Medic_Urban","marksman":"CUP_I_RACS_M_Urban","sniper":"CUP_I_RACS_Sniper_Urban","aa":"CUP_I_RACS_Soldier_AA_Urban","officer":"CUP_I_RACS_Officer_Urban","engineer":"CUP_I_RACS_Engineer_Urban","mg":"CUP_I_RACS_MMG_Urban","tl":"CUP_I_RACS_SL_Urban"}}
+  ],
+  a:{"CUP_I_RACS_SL_wdl":[24],"CUP_I_RACS_Soldier_wdl":[24],"CUP_I_RACS_AR_wdl":[24],"CUP_I_RACS_GL_wdl":[24],"CUP_I_RACS_Soldier_HAT_wdl":[24],"CUP_I_RACS_Medic_wdl":[24],"CUP_I_RACS_M_wdl":[24],"CUP_I_RACS_Sniper_wdl":[24],"CUP_I_RACS_Soldier_AA_wdl":[24],"CUP_I_RACS_Officer_wdl":[24],"CUP_I_RACS_Engineer_wdl":[24],"CUP_I_RACS_MMG_wdl":[24],"CUP_I_RACS_SL":[24],"CUP_I_RACS_Soldier":[24],"CUP_I_RACS_AR":[24],"CUP_I_RACS_GL":[24],"CUP_I_RACS_Soldier_HAT":[24],"CUP_I_RACS_Medic":[24],"CUP_I_RACS_M":[24],"CUP_I_RACS_Sniper":[24],"CUP_I_RACS_Soldier_AA":[24],"CUP_I_RACS_Officer":[24],"CUP_I_RACS_Engineer":[24],"CUP_I_RACS_MMG":[24],"CUP_I_RACS_SL_Mech":[24],"CUP_I_RACS_Soldier_Mech":[24],"CUP_I_RACS_AR_Mech":[24],"CUP_I_RACS_GL_Mech":[24],"CUP_I_RACS_Soldier_HAT_Mech":[24],"CUP_I_RACS_Medic_Mech":[24],"CUP_I_RACS_M_Mech":[24],"CUP_I_RACS_Sniper_Mech":[24],"CUP_I_RACS_Soldier_AA_Mech":[24],"CUP_I_RACS_Officer_Mech":[24],"CUP_I_RACS_Engineer_Mech":[24],"CUP_I_RACS_MMG_Mech":[24],"CUP_I_RACS_SL_Urban":[24],"CUP_I_RACS_Soldier_Urban":[24],"CUP_I_RACS_AR_Urban":[24],"CUP_I_RACS_GL_Urban":[24],"CUP_I_RACS_Soldier_HAT_Urban":[24],"CUP_I_RACS_Medic_Urban":[24],"CUP_I_RACS_M_Urban":[24],"CUP_I_RACS_Sniper_Urban":[24],"CUP_I_RACS_Soldier_AA_Urban":[24],"CUP_I_RACS_Officer_Urban":[24],"CUP_I_RACS_Engineer_Urban":[24],"CUP_I_RACS_MMG_Urban":[24]}},
  {k:"GUER|CUP_I_TK_GUE",s:"Independent",n:"Takistani Militia",t:"Takistani Militia",m:"cup",c:9,
   r:{"tl":"CUP_I_TK_GUE_Soldier_TL","rifle":"CUP_I_TK_GUE_Soldier","ar":"CUP_I_TK_GUE_Soldier_AR","gl":"CUP_I_TK_GUE_Soldier_GL","lat":"CUP_I_TK_GUE_Soldier_AT","sniper":"CUP_I_TK_GUE_Sniper","aa":"CUP_I_TK_GUE_Soldier_AA","officer":"CUP_I_TK_GUE_Commander","mg":"CUP_I_TK_GUE_Soldier_MG","sl":"CUP_I_TK_GUE_Commander","marksman":"CUP_I_TK_GUE_Sniper","medic":"CUP_I_TK_GUE_Soldier","engineer":"CUP_I_TK_GUE_Soldier"},
   a:{"CUP_I_TK_GUE_Soldier_TL":[6],"CUP_I_TK_GUE_Soldier":[6],"CUP_I_TK_GUE_Soldier_AR":[6],"CUP_I_TK_GUE_Soldier_GL":[6],"CUP_I_TK_GUE_Soldier_AT":[6],"CUP_I_TK_GUE_Sniper":[6],"CUP_I_TK_GUE_Soldier_AA":[6],"CUP_I_TK_GUE_Commander":[6],"CUP_I_TK_GUE_Soldier_MG":[6]}},
  {k:"GUER|CUP_I_UN",s:"Independent",n:"UN Forces",t:"UN Forces",m:"cup",c:7,
-  r:{"sl":"CUP_I_UN_CDF_Soldier_SL_DST","rifle":"CUP_I_UN_CDF_Soldier_DST","ar":"CUP_I_UN_CDF_Guard_DST","gl":"CUP_I_UN_CDF_Soldier_GL_DST","lat":"CUP_I_UN_CDF_Soldier_AT_DST","officer":"CUP_I_UN_CDF_Officer_DST","mg":"CUP_I_UN_CDF_Soldier_MG_DST","tl":"CUP_I_UN_CDF_Soldier_SL_DST","aa":"CUP_I_UN_CDF_Soldier_AT_DST","medic":"CUP_I_UN_CDF_Soldier_DST","engineer":"CUP_I_UN_CDF_Soldier_DST"},
-  a:{"CUP_I_UN_CDF_Soldier_SL_DST":[25],"CUP_I_UN_CDF_Soldier_DST":[25],"CUP_I_UN_CDF_Guard_DST":[25],"CUP_I_UN_CDF_Soldier_GL_DST":[25],"CUP_I_UN_CDF_Soldier_AT_DST":[25],"CUP_I_UN_CDF_Officer_DST":[25],"CUP_I_UN_CDF_Soldier_MG_DST":[25]}},
+  r:{"sl":"CUP_I_UN_CDF_Soldier_SL_FST","rifle":"CUP_I_UN_CDF_Soldier_FST","ar":"CUP_I_UN_CDF_Guard_FST","gl":"CUP_I_UN_CDF_Soldier_GL_FST","lat":"CUP_I_UN_CDF_Soldier_AT_FST","officer":"CUP_I_UN_CDF_Officer_FST","mg":"CUP_I_UN_CDF_Soldier_MG_FST","tl":"CUP_I_UN_CDF_Soldier_SL_FST","aa":"CUP_I_UN_CDF_Soldier_AT_FST","medic":"CUP_I_UN_CDF_Soldier_FST","engineer":"CUP_I_UN_CDF_Soldier_FST"},
+  v:[
+   {"i":"forest","n":"Forest","z":"woodland","c":7,"r":{"sl":"CUP_I_UN_CDF_Soldier_SL_FST","rifle":"CUP_I_UN_CDF_Soldier_FST","ar":"CUP_I_UN_CDF_Guard_FST","gl":"CUP_I_UN_CDF_Soldier_GL_FST","lat":"CUP_I_UN_CDF_Soldier_AT_FST","officer":"CUP_I_UN_CDF_Officer_FST","mg":"CUP_I_UN_CDF_Soldier_MG_FST","tl":"CUP_I_UN_CDF_Soldier_SL_FST","aa":"CUP_I_UN_CDF_Soldier_AT_FST","medic":"CUP_I_UN_CDF_Soldier_FST","engineer":"CUP_I_UN_CDF_Soldier_FST"}},
+   {"i":"desert","n":"Desert","z":"arid","c":7,"r":{"sl":"CUP_I_UN_CDF_Soldier_SL_DST","rifle":"CUP_I_UN_CDF_Soldier_DST","ar":"CUP_I_UN_CDF_Guard_DST","gl":"CUP_I_UN_CDF_Soldier_GL_DST","lat":"CUP_I_UN_CDF_Soldier_AT_DST","officer":"CUP_I_UN_CDF_Officer_DST","mg":"CUP_I_UN_CDF_Soldier_MG_DST","tl":"CUP_I_UN_CDF_Soldier_SL_DST","aa":"CUP_I_UN_CDF_Soldier_AT_DST","medic":"CUP_I_UN_CDF_Soldier_DST","engineer":"CUP_I_UN_CDF_Soldier_DST"}},
+   {"i":"mountain","n":"Mountain","z":null,"c":7,"r":{"sl":"CUP_I_UN_CDF_Soldier_SL_MNT","rifle":"CUP_I_UN_CDF_Soldier_MNT","ar":"CUP_I_UN_CDF_Guard_MNT","gl":"CUP_I_UN_CDF_Soldier_GL_MNT","lat":"CUP_I_UN_CDF_Soldier_AT_MNT","officer":"CUP_I_UN_CDF_Officer_MNT","mg":"CUP_I_UN_CDF_Soldier_MG_MNT","tl":"CUP_I_UN_CDF_Soldier_SL_MNT","aa":"CUP_I_UN_CDF_Soldier_AT_MNT","medic":"CUP_I_UN_CDF_Soldier_MNT","engineer":"CUP_I_UN_CDF_Soldier_MNT"}}
+  ],
+  a:{"CUP_I_UN_CDF_Soldier_SL_FST":[25],"CUP_I_UN_CDF_Soldier_FST":[25],"CUP_I_UN_CDF_Guard_FST":[25],"CUP_I_UN_CDF_Soldier_GL_FST":[25],"CUP_I_UN_CDF_Soldier_AT_FST":[25],"CUP_I_UN_CDF_Officer_FST":[25],"CUP_I_UN_CDF_Soldier_MG_FST":[25],"CUP_I_UN_CDF_Soldier_SL_DST":[25],"CUP_I_UN_CDF_Soldier_DST":[25],"CUP_I_UN_CDF_Guard_DST":[25],"CUP_I_UN_CDF_Soldier_GL_DST":[25],"CUP_I_UN_CDF_Soldier_AT_DST":[25],"CUP_I_UN_CDF_Officer_DST":[25],"CUP_I_UN_CDF_Soldier_MG_DST":[25],"CUP_I_UN_CDF_Soldier_SL_MNT":[25],"CUP_I_UN_CDF_Soldier_MNT":[25],"CUP_I_UN_CDF_Guard_MNT":[25],"CUP_I_UN_CDF_Soldier_GL_MNT":[25],"CUP_I_UN_CDF_Soldier_AT_MNT":[25],"CUP_I_UN_CDF_Officer_MNT":[25],"CUP_I_UN_CDF_Soldier_MG_MNT":[25]}},
  {k:"GUER|cwr3_faction_fia",s:"Independent",n:"FIA",t:"FIA",m:"cwr3",c:13,
   r:{"sl":"cwr3_i_soldier_sl","tl":"cwr3_i_soldier_tl","rifle":"cwr3_i_soldier","ar":"cwr3_i_soldier_ar","gl":"cwr3_i_soldier_gl","lat":"cwr3_i_soldier_at_at4","medic":"cwr3_i_soldier_medic","marksman":"cwr3_i_soldier_marksman","sniper":"cwr3_i_soldier_sniper","aa":"cwr3_i_soldier_aa_strela","officer":"cwr3_i_officer","engineer":"cwr3_i_soldier_sapper","mg":"cwr3_i_soldier_mg"},
   a:{"cwr3_i_soldier_sl":[26],"cwr3_i_soldier_tl":[26],"cwr3_i_soldier":[26],"cwr3_i_soldier_ar":[26],"cwr3_i_soldier_gl":[26],"cwr3_i_soldier_at_at4":[26],"cwr3_i_soldier_medic":[26],"cwr3_i_soldier_marksman":[26],"cwr3_i_soldier_sniper":[26],"cwr3_i_soldier_aa_strela":[26],"cwr3_i_officer":[26],"cwr3_i_soldier_sapper":[26],"cwr3_i_soldier_mg":[26]}},
@@ -2737,14 +2789,29 @@ var FACTION_DATA = [
   r:{"sl":"CUP_B_AFU_Soldier_SquadLeader","tl":"CUP_B_AFU_SF_TeamLeader","rifle":"CUP_B_AFU_Soldier_Rifleman","ar":"CUP_B_ILDU_Soldier_ARUS","gl":"CUP_B_AFU_Soldier_ReconGL","lat":"CUP_B_AFU_Soldier_Rifleman_AT","medic":"CUP_B_AFU_SF_Medic","marksman":"CUP_B_AFU_SF_Marksman","sniper":"CUP_B_AFU_Soldier_Sniper_AM","aa":"CUP_B_AFU_Soldier_MissileSoldier_AA","engineer":"CUP_B_AFU_Soldier_Sapper","mg":"CUP_B_AFU_SF_MachineGunner","officer":"CUP_B_AFU_Soldier_SquadLeader"},
   a:{"CUP_B_AFU_Soldier_SquadLeader":[40],"CUP_B_AFU_SF_TeamLeader":[40],"CUP_B_AFU_Soldier_Rifleman":[40],"CUP_B_ILDU_Soldier_ARUS":[40],"CUP_B_AFU_Soldier_ReconGL":[40],"CUP_B_AFU_Soldier_Rifleman_AT":[40],"CUP_B_AFU_SF_Medic":[40],"CUP_B_AFU_SF_Marksman":[40],"CUP_B_AFU_Soldier_Sniper_AM":[40],"CUP_B_AFU_Soldier_MissileSoldier_AA":[40],"CUP_B_AFU_Soldier_Sapper":[40],"CUP_B_AFU_SF_MachineGunner":[40]}},
  {k:"WEST|CUP_B_CDF",s:"West",n:"Chernarus Defence Forces",t:"Chernarus Defence Forces",m:"cup",c:12,
-  r:{"tl":"CUP_B_CDF_Soldier_TL_DST","rifle":"CUP_B_CDF_Militia_DST","ar":"CUP_B_CDF_Soldier_AR_DST","gl":"CUP_B_CDF_Soldier_GL_DST","lat":"CUP_B_CDF_Soldier_LAT_DST","medic":"CUP_B_CDF_Medic_DST","marksman":"CUP_B_CDF_Soldier_Marksman_DST","sniper":"CUP_B_CDF_Sniper_DST","aa":"CUP_B_CDF_Soldier_AA_DST","officer":"CUP_B_CDF_Officer_DST","engineer":"CUP_B_CDF_Engineer_DST","mg":"CUP_B_CDF_Soldier_MG_DST","sl":"CUP_B_CDF_Officer_DST"},
-  a:{"CUP_B_CDF_Soldier_TL_DST":[25],"CUP_B_CDF_Militia_DST":[25],"CUP_B_CDF_Soldier_AR_DST":[25],"CUP_B_CDF_Soldier_GL_DST":[25],"CUP_B_CDF_Soldier_LAT_DST":[25],"CUP_B_CDF_Medic_DST":[25],"CUP_B_CDF_Soldier_Marksman_DST":[25],"CUP_B_CDF_Sniper_DST":[25],"CUP_B_CDF_Soldier_AA_DST":[25],"CUP_B_CDF_Officer_DST":[25],"CUP_B_CDF_Engineer_DST":[25],"CUP_B_CDF_Soldier_MG_DST":[25]}},
+  r:{"tl":"CUP_B_CDF_Soldier_TL_FST","rifle":"CUP_B_CDF_Militia_FST","ar":"CUP_B_CDF_Soldier_AR_FST","gl":"CUP_B_CDF_Soldier_GL_FST","lat":"CUP_B_CDF_Soldier_LAT_FST","medic":"CUP_B_CDF_Medic_FST","marksman":"CUP_B_CDF_Soldier_Marksman_FST","sniper":"CUP_B_CDF_Sniper_FST","aa":"CUP_B_CDF_Soldier_AA_FST","officer":"CUP_B_CDF_Officer_FST","engineer":"CUP_B_CDF_Engineer_FST","mg":"CUP_B_CDF_Soldier_MG_FST","sl":"CUP_B_CDF_Officer_FST"},
+  v:[
+   {"i":"forest","n":"Forest","z":"woodland","c":12,"r":{"tl":"CUP_B_CDF_Soldier_TL_FST","rifle":"CUP_B_CDF_Militia_FST","ar":"CUP_B_CDF_Soldier_AR_FST","gl":"CUP_B_CDF_Soldier_GL_FST","lat":"CUP_B_CDF_Soldier_LAT_FST","medic":"CUP_B_CDF_Medic_FST","marksman":"CUP_B_CDF_Soldier_Marksman_FST","sniper":"CUP_B_CDF_Sniper_FST","aa":"CUP_B_CDF_Soldier_AA_FST","officer":"CUP_B_CDF_Officer_FST","engineer":"CUP_B_CDF_Engineer_FST","mg":"CUP_B_CDF_Soldier_MG_FST","sl":"CUP_B_CDF_Officer_FST"}},
+   {"i":"desert","n":"Desert","z":"arid","c":12,"r":{"tl":"CUP_B_CDF_Soldier_TL_DST","rifle":"CUP_B_CDF_Militia_DST","ar":"CUP_B_CDF_Soldier_AR_DST","gl":"CUP_B_CDF_Soldier_GL_DST","lat":"CUP_B_CDF_Soldier_LAT_DST","medic":"CUP_B_CDF_Medic_DST","marksman":"CUP_B_CDF_Soldier_Marksman_DST","sniper":"CUP_B_CDF_Sniper_DST","aa":"CUP_B_CDF_Soldier_AA_DST","officer":"CUP_B_CDF_Officer_DST","engineer":"CUP_B_CDF_Engineer_DST","mg":"CUP_B_CDF_Soldier_MG_DST","sl":"CUP_B_CDF_Officer_DST"}},
+   {"i":"mountain","n":"Mountain","z":null,"c":12,"r":{"tl":"CUP_B_CDF_Soldier_TL_MNT","rifle":"CUP_B_CDF_Militia_MNT","ar":"CUP_B_CDF_Soldier_AR_MNT","gl":"CUP_B_CDF_Soldier_GL_MNT","lat":"CUP_B_CDF_Soldier_LAT_MNT","medic":"CUP_B_CDF_Medic_MNT","marksman":"CUP_B_CDF_Soldier_Marksman_MNT","sniper":"CUP_B_CDF_Sniper_MNT","aa":"CUP_B_CDF_Soldier_AA_MNT","officer":"CUP_B_CDF_Officer_MNT","engineer":"CUP_B_CDF_Engineer_MNT","mg":"CUP_B_CDF_Soldier_MG_MNT","sl":"CUP_B_CDF_Officer_MNT"}},
+   {"i":"snow","n":"Snow","z":"winter","c":12,"r":{"tl":"CUP_B_CDF_Soldier_TL_SNW","rifle":"CUP_B_CDF_Militia_SNW","ar":"CUP_B_CDF_Soldier_AR_SNW","gl":"CUP_B_CDF_Soldier_GL_SNW","lat":"CUP_B_CDF_Soldier_LAT_SNW","medic":"CUP_B_CDF_Medic_SNW","marksman":"CUP_B_CDF_Soldier_Marksman_SNW","sniper":"CUP_B_CDF_Sniper_SNW","aa":"CUP_B_CDF_Soldier_AA_SNW","officer":"CUP_B_CDF_Officer_SNW","engineer":"CUP_B_CDF_Engineer_SNW","mg":"CUP_B_CDF_Soldier_MG_SNW","sl":"CUP_B_CDF_Officer_SNW"}}
+  ],
+  a:{"CUP_B_CDF_Soldier_TL_FST":[25],"CUP_B_CDF_Militia_FST":[25],"CUP_B_CDF_Soldier_AR_FST":[25],"CUP_B_CDF_Soldier_GL_FST":[25],"CUP_B_CDF_Soldier_LAT_FST":[25],"CUP_B_CDF_Medic_FST":[25],"CUP_B_CDF_Soldier_Marksman_FST":[25],"CUP_B_CDF_Sniper_FST":[25],"CUP_B_CDF_Soldier_AA_FST":[25],"CUP_B_CDF_Officer_FST":[25],"CUP_B_CDF_Engineer_FST":[25],"CUP_B_CDF_Soldier_MG_FST":[25],"CUP_B_CDF_Soldier_TL_DST":[25],"CUP_B_CDF_Militia_DST":[25],"CUP_B_CDF_Soldier_AR_DST":[25],"CUP_B_CDF_Soldier_GL_DST":[25],"CUP_B_CDF_Soldier_LAT_DST":[25],"CUP_B_CDF_Medic_DST":[25],"CUP_B_CDF_Soldier_Marksman_DST":[25],"CUP_B_CDF_Sniper_DST":[25],"CUP_B_CDF_Soldier_AA_DST":[25],"CUP_B_CDF_Officer_DST":[25],"CUP_B_CDF_Engineer_DST":[25],"CUP_B_CDF_Soldier_MG_DST":[25],"CUP_B_CDF_Soldier_TL_MNT":[25],"CUP_B_CDF_Militia_MNT":[25],"CUP_B_CDF_Soldier_AR_MNT":[25],"CUP_B_CDF_Soldier_GL_MNT":[25],"CUP_B_CDF_Soldier_LAT_MNT":[25],"CUP_B_CDF_Medic_MNT":[25],"CUP_B_CDF_Soldier_Marksman_MNT":[25],"CUP_B_CDF_Sniper_MNT":[25],"CUP_B_CDF_Soldier_AA_MNT":[25],"CUP_B_CDF_Officer_MNT":[25],"CUP_B_CDF_Engineer_MNT":[25],"CUP_B_CDF_Soldier_MG_MNT":[25],"CUP_B_CDF_Soldier_TL_SNW":[25],"CUP_B_CDF_Militia_SNW":[25],"CUP_B_CDF_Soldier_AR_SNW":[25],"CUP_B_CDF_Soldier_GL_SNW":[25],"CUP_B_CDF_Soldier_LAT_SNW":[25],"CUP_B_CDF_Medic_SNW":[25],"CUP_B_CDF_Soldier_Marksman_SNW":[25],"CUP_B_CDF_Sniper_SNW":[25],"CUP_B_CDF_Soldier_AA_SNW":[25],"CUP_B_CDF_Officer_SNW":[25],"CUP_B_CDF_Engineer_SNW":[25],"CUP_B_CDF_Soldier_MG_SNW":[25]}},
  {k:"WEST|CUP_B_CZ",s:"West",n:"Czech Army",t:"Czech Army",m:"cup",c:12,
-  r:{"sl":"CUP_B_CZ_Soldier_SL_DES","tl":"CUP_B_CZ_SpecOps_TL_DES","rifle":"CUP_B_CZ_Soldier_DES","ar":"CUP_B_CZ_Soldier_AR_WDL","gl":"CUP_B_CZ_SpecOps_GL_DES","lat":"CUP_B_CZ_Soldier_AT_DES","medic":"CUP_B_CZ_Medic_DES","marksman":"CUP_B_CZ_Soldier_Marksman_DES","sniper":"CUP_B_CZ_Sniper_DES","officer":"CUP_B_CZ_Officer_DES","engineer":"CUP_B_CZ_Engineer_DES","mg":"CUP_B_CZ_Soldier_MG_DES","aa":"CUP_B_CZ_Soldier_AT_DES"},
-  a:{"CUP_B_CZ_Soldier_SL_DES":[41],"CUP_B_CZ_SpecOps_TL_DES":[41],"CUP_B_CZ_Soldier_DES":[41],"CUP_B_CZ_Soldier_AR_WDL":[41],"CUP_B_CZ_SpecOps_GL_DES":[41],"CUP_B_CZ_Soldier_AT_DES":[41],"CUP_B_CZ_Medic_DES":[41],"CUP_B_CZ_Soldier_Marksman_DES":[41],"CUP_B_CZ_Sniper_DES":[41],"CUP_B_CZ_Officer_DES":[41],"CUP_B_CZ_Engineer_DES":[41],"CUP_B_CZ_Soldier_MG_DES":[41]}},
+  r:{"sl":"CUP_B_CZ_Soldier_SL_WDL","tl":"CUP_B_CZ_SpecOps_TL_WDL","rifle":"CUP_B_CZ_Soldier_WDL","ar":"CUP_B_CZ_Soldier_AR_WDL","gl":"CUP_B_CZ_SpecOps_GL_WDL","lat":"CUP_B_CZ_Soldier_AT_WDL","medic":"CUP_B_CZ_Medic_WDL","marksman":"CUP_B_CZ_Soldier_Marksman_WDL","sniper":"CUP_B_CZ_Sniper_WDL","officer":"CUP_B_CZ_Officer_WDL","engineer":"CUP_B_CZ_Engineer_WDL","mg":"CUP_B_CZ_Soldier_MG_WDL","aa":"CUP_B_CZ_Soldier_AT_WDL"},
+  v:[
+   {"i":"woodland","n":"Woodland","z":"woodland","c":12,"r":{"sl":"CUP_B_CZ_Soldier_SL_WDL","tl":"CUP_B_CZ_SpecOps_TL_WDL","rifle":"CUP_B_CZ_Soldier_WDL","ar":"CUP_B_CZ_Soldier_AR_WDL","gl":"CUP_B_CZ_SpecOps_GL_WDL","lat":"CUP_B_CZ_Soldier_AT_WDL","medic":"CUP_B_CZ_Medic_WDL","marksman":"CUP_B_CZ_Soldier_Marksman_WDL","sniper":"CUP_B_CZ_Sniper_WDL","officer":"CUP_B_CZ_Officer_WDL","engineer":"CUP_B_CZ_Engineer_WDL","mg":"CUP_B_CZ_Soldier_MG_WDL","aa":"CUP_B_CZ_Soldier_AT_WDL"}},
+   {"i":"desert","n":"Desert","z":"arid","c":11,"r":{"sl":"CUP_B_CZ_Soldier_SL_DES","tl":"CUP_B_CZ_SpecOps_TL_DES","rifle":"CUP_B_CZ_Soldier_DES","gl":"CUP_B_CZ_SpecOps_GL_DES","lat":"CUP_B_CZ_Soldier_AT_DES","medic":"CUP_B_CZ_Medic_DES","marksman":"CUP_B_CZ_Soldier_Marksman_DES","sniper":"CUP_B_CZ_Sniper_DES","officer":"CUP_B_CZ_Officer_DES","engineer":"CUP_B_CZ_Engineer_DES","mg":"CUP_B_CZ_Soldier_MG_DES","ar":"CUP_B_CZ_Soldier_MG_DES","aa":"CUP_B_CZ_Soldier_AT_DES"}}
+  ],
+  a:{"CUP_B_CZ_Soldier_SL_WDL":[41],"CUP_B_CZ_SpecOps_TL_WDL":[41],"CUP_B_CZ_Soldier_WDL":[41],"CUP_B_CZ_Soldier_AR_WDL":[41],"CUP_B_CZ_SpecOps_GL_WDL":[41],"CUP_B_CZ_Soldier_AT_WDL":[41],"CUP_B_CZ_Medic_WDL":[41],"CUP_B_CZ_Soldier_Marksman_WDL":[41],"CUP_B_CZ_Sniper_WDL":[41],"CUP_B_CZ_Officer_WDL":[41],"CUP_B_CZ_Engineer_WDL":[41],"CUP_B_CZ_Soldier_MG_WDL":[41],"CUP_B_CZ_Soldier_SL_DES":[41],"CUP_B_CZ_SpecOps_TL_DES":[41],"CUP_B_CZ_Soldier_DES":[41],"CUP_B_CZ_SpecOps_GL_DES":[41],"CUP_B_CZ_Soldier_AT_DES":[41],"CUP_B_CZ_Medic_DES":[41],"CUP_B_CZ_Soldier_Marksman_DES":[41],"CUP_B_CZ_Sniper_DES":[41],"CUP_B_CZ_Officer_DES":[41],"CUP_B_CZ_Engineer_DES":[41],"CUP_B_CZ_Soldier_MG_DES":[41]}},
  {k:"WEST|CUP_B_GB",s:"West",n:"British Army",t:"British Army",m:"cup",c:13,
   r:{"sl":"CUP_B_BAF_Soldier_SquadLeader_DPM","tl":"CUP_B_BAF_Soldier_TeamLeader_DPM","rifle":"CUP_B_BAF_Soldier_Rifleman_DPM","ar":"CUP_B_BAF_Soldier_AutoRifleman_DPM","gl":"CUP_B_BAF_Soldier_Grenadier_DPM","lat":"CUP_B_BAF_Soldier_AT_DPM","medic":"CUP_B_BAF_Soldier_Medic_DPM","marksman":"CUP_B_BAF_Soldier_Marksman_DPM","sniper":"CUP_B_BAF_Sniper_DPM","aa":"CUP_B_BAF_Soldier_AA_DPM","officer":"CUP_B_BAF_Soldier_Officer_DPM","engineer":"CUP_B_BAF_Soldier_Mine_DPM","mg":"CUP_B_BAF_Soldier_GunnerHMG_DPM"},
-  a:{"CUP_B_BAF_Soldier_SquadLeader_DPM":[42],"CUP_B_BAF_Soldier_TeamLeader_DPM":[42],"CUP_B_BAF_Soldier_Rifleman_DPM":[42],"CUP_B_BAF_Soldier_AutoRifleman_DPM":[42],"CUP_B_BAF_Soldier_Grenadier_DPM":[42],"CUP_B_BAF_Soldier_AT_DPM":[42],"CUP_B_BAF_Soldier_Medic_DPM":[42],"CUP_B_BAF_Soldier_Marksman_DPM":[42],"CUP_B_BAF_Sniper_DPM":[42],"CUP_B_BAF_Soldier_AA_DPM":[42],"CUP_B_BAF_Soldier_Officer_DPM":[42],"CUP_B_BAF_Soldier_Mine_DPM":[42],"CUP_B_BAF_Soldier_GunnerHMG_DPM":[42]}},
+  v:[
+   {"i":"dpm","n":"DPM","z":"woodland","c":13,"r":{"sl":"CUP_B_BAF_Soldier_SquadLeader_DPM","tl":"CUP_B_BAF_Soldier_TeamLeader_DPM","rifle":"CUP_B_BAF_Soldier_Rifleman_DPM","ar":"CUP_B_BAF_Soldier_AutoRifleman_DPM","gl":"CUP_B_BAF_Soldier_Grenadier_DPM","lat":"CUP_B_BAF_Soldier_AT_DPM","medic":"CUP_B_BAF_Soldier_Medic_DPM","marksman":"CUP_B_BAF_Soldier_Marksman_DPM","sniper":"CUP_B_BAF_Sniper_DPM","aa":"CUP_B_BAF_Soldier_AA_DPM","officer":"CUP_B_BAF_Soldier_Officer_DPM","engineer":"CUP_B_BAF_Soldier_Mine_DPM","mg":"CUP_B_BAF_Soldier_GunnerHMG_DPM"}},
+   {"i":"ddpm","n":"DDPM","z":"arid","c":13,"r":{"sl":"CUP_B_BAF_Soldier_SquadLeader_DDPM","tl":"CUP_B_BAF_Soldier_TeamLeader_DDPM","rifle":"CUP_B_BAF_Soldier_Rifleman_DDPM","ar":"CUP_B_BAF_Soldier_AutoRifleman_DDPM","gl":"CUP_B_BAF_Soldier_Grenadier_DDPM","lat":"CUP_B_BAF_Soldier_AT_DDPM","medic":"CUP_B_BAF_Soldier_Medic_DDPM","marksman":"CUP_B_BAF_Soldier_Marksman_DDPM","sniper":"CUP_B_BAF_Sniper_DDPM","aa":"CUP_B_BAF_Soldier_AA_DDPM","officer":"CUP_B_BAF_Soldier_Officer_DDPM","engineer":"CUP_B_BAF_Soldier_Mine_DDPM","mg":"CUP_B_BAF_Soldier_GunnerHMG_DDPM"}},
+   {"i":"mtp","n":"MTP","z":null,"c":13,"r":{"sl":"CUP_B_BAF_Soldier_SquadLeader_MTP","tl":"CUP_B_BAF_Soldier_TeamLeader_MTP","rifle":"CUP_B_BAF_Soldier_Rifleman_MTP","ar":"CUP_B_BAF_Soldier_AutoRifleman_MTP","gl":"CUP_B_BAF_Soldier_Grenadier_MTP","lat":"CUP_B_BAF_Soldier_AT_MTP","medic":"CUP_B_BAF_Soldier_Medic_MTP","marksman":"CUP_B_BAF_Soldier_Marksman_MTP","sniper":"CUP_B_BAF_Sniper_MTP","aa":"CUP_B_BAF_Soldier_AA_MTP","officer":"CUP_B_BAF_Soldier_Officer_MTP","engineer":"CUP_B_BAF_Soldier_Mine_MTP","mg":"CUP_B_BAF_Soldier_GunnerHMG_MTP"}}
+  ],
+  a:{"CUP_B_BAF_Soldier_SquadLeader_DPM":[42],"CUP_B_BAF_Soldier_TeamLeader_DPM":[42],"CUP_B_BAF_Soldier_Rifleman_DPM":[42],"CUP_B_BAF_Soldier_AutoRifleman_DPM":[42],"CUP_B_BAF_Soldier_Grenadier_DPM":[42],"CUP_B_BAF_Soldier_AT_DPM":[42],"CUP_B_BAF_Soldier_Medic_DPM":[42],"CUP_B_BAF_Soldier_Marksman_DPM":[42],"CUP_B_BAF_Sniper_DPM":[42],"CUP_B_BAF_Soldier_AA_DPM":[42],"CUP_B_BAF_Soldier_Officer_DPM":[42],"CUP_B_BAF_Soldier_Mine_DPM":[42],"CUP_B_BAF_Soldier_GunnerHMG_DPM":[42],"CUP_B_BAF_Soldier_SquadLeader_DDPM":[42],"CUP_B_BAF_Soldier_TeamLeader_DDPM":[42],"CUP_B_BAF_Soldier_Rifleman_DDPM":[42],"CUP_B_BAF_Soldier_AutoRifleman_DDPM":[42],"CUP_B_BAF_Soldier_Grenadier_DDPM":[42],"CUP_B_BAF_Soldier_AT_DDPM":[42],"CUP_B_BAF_Soldier_Medic_DDPM":[42],"CUP_B_BAF_Soldier_Marksman_DDPM":[42],"CUP_B_BAF_Sniper_DDPM":[42],"CUP_B_BAF_Soldier_AA_DDPM":[42],"CUP_B_BAF_Soldier_Officer_DDPM":[42],"CUP_B_BAF_Soldier_Mine_DDPM":[42],"CUP_B_BAF_Soldier_GunnerHMG_DDPM":[42],"CUP_B_BAF_Soldier_SquadLeader_MTP":[42],"CUP_B_BAF_Soldier_TeamLeader_MTP":[42],"CUP_B_BAF_Soldier_Rifleman_MTP":[42],"CUP_B_BAF_Soldier_AutoRifleman_MTP":[42],"CUP_B_BAF_Soldier_Grenadier_MTP":[42],"CUP_B_BAF_Soldier_AT_MTP":[42],"CUP_B_BAF_Soldier_Medic_MTP":[42],"CUP_B_BAF_Soldier_Marksman_MTP":[42],"CUP_B_BAF_Sniper_MTP":[42],"CUP_B_BAF_Soldier_AA_MTP":[42],"CUP_B_BAF_Soldier_Officer_MTP":[42],"CUP_B_BAF_Soldier_Mine_MTP":[42],"CUP_B_BAF_Soldier_GunnerHMG_MTP":[42]}},
  {k:"WEST|CUP_B_GER",s:"West",n:"Bundeswehr",t:"Bundeswehr",m:"cup",c:11,
   r:{"tl":"CUP_B_GER_Soldier_TL","rifle":"CUP_B_GER_Soldier","gl":"CUP_B_GER_Soldier_GL","lat":"CUP_B_GER_Soldier_AT","medic":"CUP_B_GER_Operator_Medic","marksman":"CUP_B_GER_BW_Soldier_Marksman","sniper":"CUP_B_GER_Soldier_Sniper","aa":"CUP_B_GER_Soldier_AA","officer":"CUP_B_GER_TankCommander","engineer":"CUP_B_GER_Soldier_Engineer","mg":"CUP_B_GER_Soldier_MG","sl":"CUP_B_GER_TankCommander","ar":"CUP_B_GER_Soldier_MG"},
   a:{"CUP_B_GER_Soldier_TL":[43],"CUP_B_GER_Soldier":[43],"CUP_B_GER_Soldier_GL":[43],"CUP_B_GER_Soldier_AT":[43],"CUP_B_GER_Operator_Medic":[43],"CUP_B_GER_BW_Soldier_Marksman":[43],"CUP_B_GER_Soldier_Sniper":[43],"CUP_B_GER_Soldier_AA":[43],"CUP_B_GER_TankCommander":[43],"CUP_B_GER_Soldier_Engineer":[43],"CUP_B_GER_Soldier_MG":[43]}},
@@ -2752,11 +2819,22 @@ var FACTION_DATA = [
   r:{"sl":"CUP_B_HIL_SL","tl":"CUP_B_HIL_SL_Recon","rifle":"CUP_B_HIL_Soldier","gl":"CUP_B_HIL_GL","lat":"CUP_B_HIL_Soldier_HAT","medic":"CUP_B_HIL_Medic","marksman":"CUP_B_HIL_M","aa":"CUP_B_HIL_Soldier_AA","officer":"CUP_B_HIL_Officer","engineer":"CUP_B_HIL_Engineer","mg":"CUP_B_HIL_MMG","ar":"CUP_B_HIL_MMG","sniper":"CUP_B_HIL_M"},
   a:{"CUP_B_HIL_SL":[44],"CUP_B_HIL_SL_Recon":[44],"CUP_B_HIL_Soldier":[44],"CUP_B_HIL_GL":[44],"CUP_B_HIL_Soldier_HAT":[44],"CUP_B_HIL_Medic":[44],"CUP_B_HIL_M":[44],"CUP_B_HIL_Soldier_AA":[44],"CUP_B_HIL_Officer":[44],"CUP_B_HIL_Engineer":[44],"CUP_B_HIL_MMG":[44]}},
  {k:"WEST|CUP_B_US_Army",s:"West",n:"US Army",t:"US Army",m:"cup",c:13,
-  r:{"sl":"CUP_B_US_Soldier_SL_OCP","tl":"CUP_B_US_SpecOps_TL","rifle":"CUP_B_US_Soldier_OCP","ar":"CUP_B_US_SpecOps_AR","gl":"CUP_B_US_Soldier_GL_OCP","lat":"CUP_B_US_Soldier_AT_OCP","medic":"CUP_B_US_Medic_OCP","marksman":"CUP_B_US_SpecOps_M","sniper":"CUP_B_US_Sniper_OCP","aa":"CUP_B_US_Soldier_AA_OCP","officer":"CUP_B_US_Officer_OCP","engineer":"CUP_B_US_Soldier_Engineer_OCP","mg":"CUP_B_US_SpecOps_MG"},
-  a:{"CUP_B_US_Soldier_SL_OCP":[45],"CUP_B_US_SpecOps_TL":[45],"CUP_B_US_Soldier_OCP":[45],"CUP_B_US_SpecOps_AR":[45],"CUP_B_US_Soldier_GL_OCP":[45],"CUP_B_US_Soldier_AT_OCP":[45],"CUP_B_US_Medic_OCP":[45],"CUP_B_US_SpecOps_M":[45],"CUP_B_US_Sniper_OCP":[45],"CUP_B_US_Soldier_AA_OCP":[45],"CUP_B_US_Officer_OCP":[45],"CUP_B_US_Soldier_Engineer_OCP":[45],"CUP_B_US_SpecOps_MG":[45]}},
+  r:{"sl":"CUP_B_US_Soldier_SL_OCP","tl":"CUP_B_US_Soldier_TL_OCP","rifle":"CUP_B_US_Soldier_OCP","ar":"CUP_B_US_Soldier_AR_OCP","gl":"CUP_B_US_Soldier_GL_OCP","lat":"CUP_B_US_Soldier_AT_OCP","medic":"CUP_B_US_Medic_OCP","marksman":"CUP_B_US_Soldier_Marksman_OCP","sniper":"CUP_B_US_Sniper_OCP","aa":"CUP_B_US_Soldier_AA_OCP","officer":"CUP_B_US_Officer_OCP","engineer":"CUP_B_US_Soldier_Engineer_OCP","mg":"CUP_B_US_Soldier_MG_OCP"},
+  v:[
+   {"i":"ocp","n":"OCP","z":"arid","c":13,"r":{"sl":"CUP_B_US_Soldier_SL_OCP","tl":"CUP_B_US_Soldier_TL_OCP","rifle":"CUP_B_US_Soldier_OCP","ar":"CUP_B_US_Soldier_AR_OCP","gl":"CUP_B_US_Soldier_GL_OCP","lat":"CUP_B_US_Soldier_AT_OCP","medic":"CUP_B_US_Medic_OCP","marksman":"CUP_B_US_Soldier_Marksman_OCP","sniper":"CUP_B_US_Sniper_OCP","aa":"CUP_B_US_Soldier_AA_OCP","officer":"CUP_B_US_Officer_OCP","engineer":"CUP_B_US_Soldier_Engineer_OCP","mg":"CUP_B_US_Soldier_MG_OCP"}},
+   {"i":"oef_cp","n":"OEF-CP","z":"arid","c":13,"r":{"sl":"CUP_B_US_Soldier_SL_OEFCP","tl":"CUP_B_US_Soldier_TL_OEFCP","rifle":"CUP_B_US_Soldier_OEFCP","ar":"CUP_B_US_Soldier_AR_OEFCP","gl":"CUP_B_US_Soldier_GL_OEFCP","lat":"CUP_B_US_Soldier_AT_OEFCP","medic":"CUP_B_US_Medic_OEFCP","marksman":"CUP_B_US_Soldier_Marksman_OEFCP","sniper":"CUP_B_US_Sniper_OEFCP","aa":"CUP_B_US_Soldier_AA_OEFCP","officer":"CUP_B_US_Officer_OEFCP","engineer":"CUP_B_US_Soldier_Engineer_OEFCP","mg":"CUP_B_US_Soldier_MG_OEFCP"}},
+   {"i":"ucp","n":"UCP","z":null,"c":13,"r":{"sl":"CUP_B_US_Soldier_SL_UCP","tl":"CUP_B_US_Soldier_TL_UCP","rifle":"CUP_B_US_Soldier_UCP","ar":"CUP_B_US_Soldier_AR_UCP","gl":"CUP_B_US_Soldier_GL_UCP","lat":"CUP_B_US_Soldier_AT_UCP","medic":"CUP_B_US_Medic_UCP","marksman":"CUP_B_US_Soldier_Marksman_UCP","sniper":"CUP_B_US_Sniper_UCP","aa":"CUP_B_US_Soldier_AA_UCP","officer":"CUP_B_US_Officer_UCP","engineer":"CUP_B_US_Soldier_Engineer_UCP","mg":"CUP_B_US_Soldier_MG_UCP"}}
+  ],
+  a:{"CUP_B_US_Soldier_SL_OCP":[45],"CUP_B_US_Soldier_TL_OCP":[45],"CUP_B_US_Soldier_OCP":[45],"CUP_B_US_Soldier_AR_OCP":[45],"CUP_B_US_Soldier_GL_OCP":[45],"CUP_B_US_Soldier_AT_OCP":[45],"CUP_B_US_Medic_OCP":[45],"CUP_B_US_Soldier_Marksman_OCP":[45],"CUP_B_US_Sniper_OCP":[45],"CUP_B_US_Soldier_AA_OCP":[45],"CUP_B_US_Officer_OCP":[45],"CUP_B_US_Soldier_Engineer_OCP":[45],"CUP_B_US_Soldier_MG_OCP":[45],"CUP_B_US_Soldier_SL_OEFCP":[45],"CUP_B_US_Soldier_TL_OEFCP":[45],"CUP_B_US_Soldier_OEFCP":[45],"CUP_B_US_Soldier_AR_OEFCP":[45],"CUP_B_US_Soldier_GL_OEFCP":[45],"CUP_B_US_Soldier_AT_OEFCP":[45],"CUP_B_US_Medic_OEFCP":[45],"CUP_B_US_Soldier_Marksman_OEFCP":[45],"CUP_B_US_Sniper_OEFCP":[45],"CUP_B_US_Soldier_AA_OEFCP":[45],"CUP_B_US_Officer_OEFCP":[45],"CUP_B_US_Soldier_Engineer_OEFCP":[45],"CUP_B_US_Soldier_MG_OEFCP":[45],"CUP_B_US_Soldier_SL_UCP":[45],"CUP_B_US_Soldier_TL_UCP":[45],"CUP_B_US_Soldier_UCP":[45],"CUP_B_US_Soldier_AR_UCP":[45],"CUP_B_US_Soldier_GL_UCP":[45],"CUP_B_US_Soldier_AT_UCP":[45],"CUP_B_US_Medic_UCP":[45],"CUP_B_US_Soldier_Marksman_UCP":[45],"CUP_B_US_Sniper_UCP":[45],"CUP_B_US_Soldier_AA_UCP":[45],"CUP_B_US_Officer_UCP":[45],"CUP_B_US_Soldier_Engineer_UCP":[45],"CUP_B_US_Soldier_MG_UCP":[45]}},
  {k:"WEST|CUP_B_USMC",s:"West",n:"USMC",t:"USMC",m:"cup",c:13,
   r:{"sl":"CUP_B_USMC_Soldier_SL","tl":"CUP_B_FR_Soldier_TL","rifle":"CUP_B_USMC_Soldier","ar":"CUP_B_USMC_MARSOC_AR","gl":"CUP_B_FR_Soldier_GL","lat":"CUP_B_USMC_Soldier_AT","medic":"CUP_B_FR_Medic","marksman":"CUP_B_FR_Soldier_Marksman","sniper":"CUP_B_USMC_Sniper_M107","aa":"CUP_B_USMC_Soldier_AA","officer":"CUP_B_FR_Commander","engineer":"CUP_B_FR_Saboteur","mg":"CUP_B_FR_Soldier_AR"},
-  a:{"CUP_B_USMC_Soldier_SL":[46],"CUP_B_FR_Soldier_TL":[46],"CUP_B_USMC_Soldier":[46],"CUP_B_USMC_MARSOC_AR":[46],"CUP_B_FR_Soldier_GL":[46],"CUP_B_USMC_Soldier_AT":[46],"CUP_B_FR_Medic":[46],"CUP_B_FR_Soldier_Marksman":[46],"CUP_B_USMC_Sniper_M107":[46],"CUP_B_USMC_Soldier_AA":[46],"CUP_B_FR_Commander":[46],"CUP_B_FR_Saboteur":[46],"CUP_B_FR_Soldier_AR":[46]}},
+  v:[
+   {"i":"marpat_woodland","n":"MARPAT Woodland","z":"woodland","c":13,"r":{"sl":"CUP_B_USMC_Soldier_SL","tl":"CUP_B_FR_Soldier_TL","rifle":"CUP_B_USMC_Soldier","ar":"CUP_B_USMC_MARSOC_AR","gl":"CUP_B_FR_Soldier_GL","lat":"CUP_B_USMC_Soldier_AT","medic":"CUP_B_FR_Medic","marksman":"CUP_B_FR_Soldier_Marksman","sniper":"CUP_B_USMC_Sniper_M107","aa":"CUP_B_USMC_Soldier_AA","officer":"CUP_B_FR_Commander","engineer":"CUP_B_FR_Saboteur","mg":"CUP_B_FR_Soldier_AR"}},
+   {"i":"desert","n":"Desert","z":"arid","c":13,"r":{"sl":"CUP_B_USMC_Soldier_SL_des","tl":"CUP_B_FR_Soldier_TL_DES","rifle":"CUP_B_USMC_Soldier_des","ar":"CUP_B_USMC_Soldier_AR_des","gl":"CUP_B_FR_Soldier_GL_DES","lat":"CUP_B_USMC_Soldier_AT_des","medic":"CUP_B_FR_Medic_DES","marksman":"CUP_B_FR_Soldier_Marksman_DES","sniper":"CUP_B_USMC_Sniper_M107_des","aa":"CUP_B_USMC_Soldier_AA_des","officer":"CUP_B_FR_Commander_DES","engineer":"CUP_B_FR_Saboteur_DES","mg":"CUP_B_FR_Soldier_AR_DES"}},
+   {"i":"frog_woodland","n":"FROG Woodland","z":"woodland","c":12,"r":{"sl":"CUP_B_USMC_Soldier_SL_FROG_WDL","tl":"CUP_B_USMC_Soldier_TL_FROG_WDL","rifle":"CUP_B_USMC_Soldier_FROG_WDL","ar":"CUP_B_USMC_Soldier_AR_FROG_WDL","gl":"CUP_B_USMC_Soldier_GL_FROG_WDL","lat":"CUP_B_USMC_Soldier_AT_FROG_WDL","medic":"CUP_B_USMC_Medic_FROG_WDL","marksman":"CUP_B_USMC_Soldier_Marksman_FROG_WDL","aa":"CUP_B_USMC_Soldier_AA_FROG_WDL","officer":"CUP_B_USMC_Officer_FROG_WDL","engineer":"CUP_B_USMC_Engineer_FROG_WDL","mg":"CUP_B_USMC_Soldier_MG_FROG_WDL","sniper":"CUP_B_USMC_Soldier_Marksman_FROG_WDL"}},
+   {"i":"frog_desert","n":"FROG Desert","z":"arid","c":12,"r":{"sl":"CUP_B_USMC_Soldier_SL_FROG_DES","tl":"CUP_B_USMC_Soldier_TL_FROG_DES","rifle":"CUP_B_USMC_Soldier_FROG_DES","ar":"CUP_B_USMC_Soldier_AR_FROG_DES","gl":"CUP_B_USMC_Soldier_GL_FROG_DES","lat":"CUP_B_USMC_Soldier_AT_FROG_DES","medic":"CUP_B_USMC_Medic_FROG_DES","marksman":"CUP_B_USMC_Soldier_Marksman_FROG_DES","aa":"CUP_B_USMC_Soldier_AA_FROG_DES","officer":"CUP_B_USMC_Officer_FROG_DES","engineer":"CUP_B_USMC_Engineer_FROG_DES","mg":"CUP_B_USMC_Soldier_MG_FROG_DES","sniper":"CUP_B_USMC_Soldier_Marksman_FROG_DES"}}
+  ],
+  a:{"CUP_B_USMC_Soldier_SL":[46],"CUP_B_FR_Soldier_TL":[46],"CUP_B_USMC_Soldier":[46],"CUP_B_USMC_MARSOC_AR":[46],"CUP_B_FR_Soldier_GL":[46],"CUP_B_USMC_Soldier_AT":[46],"CUP_B_FR_Medic":[46],"CUP_B_FR_Soldier_Marksman":[46],"CUP_B_USMC_Sniper_M107":[46],"CUP_B_USMC_Soldier_AA":[46],"CUP_B_FR_Commander":[46],"CUP_B_FR_Saboteur":[46],"CUP_B_FR_Soldier_AR":[46],"CUP_B_USMC_Soldier_SL_des":[46],"CUP_B_FR_Soldier_TL_DES":[46],"CUP_B_USMC_Soldier_des":[46],"CUP_B_USMC_Soldier_AR_des":[46],"CUP_B_FR_Soldier_GL_DES":[46],"CUP_B_USMC_Soldier_AT_des":[46],"CUP_B_FR_Medic_DES":[46],"CUP_B_FR_Soldier_Marksman_DES":[46],"CUP_B_USMC_Sniper_M107_des":[46],"CUP_B_USMC_Soldier_AA_des":[46],"CUP_B_FR_Commander_DES":[46],"CUP_B_FR_Saboteur_DES":[46],"CUP_B_FR_Soldier_AR_DES":[46],"CUP_B_USMC_Soldier_SL_FROG_WDL":[46],"CUP_B_USMC_Soldier_TL_FROG_WDL":[46],"CUP_B_USMC_Soldier_FROG_WDL":[46],"CUP_B_USMC_Soldier_AR_FROG_WDL":[46],"CUP_B_USMC_Soldier_GL_FROG_WDL":[46],"CUP_B_USMC_Soldier_AT_FROG_WDL":[46],"CUP_B_USMC_Medic_FROG_WDL":[46],"CUP_B_USMC_Soldier_Marksman_FROG_WDL":[46],"CUP_B_USMC_Soldier_AA_FROG_WDL":[46],"CUP_B_USMC_Officer_FROG_WDL":[46],"CUP_B_USMC_Engineer_FROG_WDL":[46],"CUP_B_USMC_Soldier_MG_FROG_WDL":[46],"CUP_B_USMC_Soldier_SL_FROG_DES":[46],"CUP_B_USMC_Soldier_TL_FROG_DES":[46],"CUP_B_USMC_Soldier_FROG_DES":[46],"CUP_B_USMC_Soldier_AR_FROG_DES":[46],"CUP_B_USMC_Soldier_GL_FROG_DES":[46],"CUP_B_USMC_Soldier_AT_FROG_DES":[46],"CUP_B_USMC_Medic_FROG_DES":[46],"CUP_B_USMC_Soldier_Marksman_FROG_DES":[46],"CUP_B_USMC_Soldier_AA_FROG_DES":[46],"CUP_B_USMC_Officer_FROG_DES":[46],"CUP_B_USMC_Engineer_FROG_DES":[46],"CUP_B_USMC_Soldier_MG_FROG_DES":[46]}},
  {k:"WEST|cwr3_faction_rebels_west",s:"West",n:"Rebels (West)",t:"Rebels (West)",m:"cwr3",c:12,
   r:{"sl":"cwr3_b_fia_soldier_sl","tl":"cwr3_b_fia_soldier_tl","rifle":"cwr3_b_fia_soldier","ar":"cwr3_b_fia_soldier_ar","gl":"cwr3_b_fia_soldier_gl","lat":"cwr3_b_fia_soldier_at_law","medic":"cwr3_b_fia_soldier_medic","marksman":"cwr3_b_fia_soldier_marksman","aa":"cwr3_b_fia_soldier_aa_redeye","officer":"cwr3_b_fia_officer","engineer":"cwr3_b_fia_soldier_sapper","mg":"cwr3_b_fia_soldier_mg","sniper":"cwr3_b_fia_soldier_marksman"},
   a:{"cwr3_b_fia_soldier_sl":[7],"cwr3_b_fia_soldier_tl":[7],"cwr3_b_fia_soldier":[7],"cwr3_b_fia_soldier_ar":[7],"cwr3_b_fia_soldier_gl":[7],"cwr3_b_fia_soldier_at_law":[7],"cwr3_b_fia_soldier_medic":[7],"cwr3_b_fia_soldier_marksman":[7],"cwr3_b_fia_soldier_aa_redeye":[7],"cwr3_b_fia_officer":[7],"cwr3_b_fia_soldier_sapper":[7],"cwr3_b_fia_soldier_mg":[7]}},
@@ -2780,10 +2858,20 @@ var FACTION_DATA = [
   a:{"EF_B_Marine_SL_Wdl":[50],"EF_B_Marine_TL_Wdl":[50],"EF_B_Marine_R_Wdl":[50],"EF_B_Marine_AR_Wdl":[50],"EF_B_Marine_GL_Wdl":[50],"EF_B_Marine_AT_Wdl":[50],"EF_B_Marine_Medic_Wdl":[50],"EF_B_Marine_Mark_Wdl":[50],"EF_B_Marine_AA_Wdl":[50],"EF_B_Marine_Officer_Wdl":[50],"EF_B_Marine_Eng_Wdl":[50],"EF_B_Marine_HMG_Wdl":[50]}},
  {k:"WEST|gm_fc_dk",s:"West",n:"Danish Army",t:"Danish Army",m:"gm",c:8,
   r:{"sl":"gm_dk_army_squadleader_g3a3_p2a1_84_m84","rifle":"gm_dk_army_rifleman_g3a3_84_m84","lat":"gm_dk_army_antitank_g3a3_m72a3_84_m84","medic":"gm_dk_army_medic_g3a3_84_m84","marksman":"gm_dk_army_marksman_g3a3_84_m84","aa":"gm_dk_army_antiair_g3a3_fim43_84_m84","engineer":"gm_dk_army_demolition_g3a4_84_m84","mg":"gm_dk_army_machinegunner_mg3_84_m84","tl":"gm_dk_army_squadleader_g3a3_p2a1_84_m84","officer":"gm_dk_army_squadleader_g3a3_p2a1_84_m84","ar":"gm_dk_army_machinegunner_mg3_84_m84","sniper":"gm_dk_army_marksman_g3a3_84_m84","gl":"gm_dk_army_rifleman_g3a3_84_m84"},
-  a:{"gm_dk_army_squadleader_g3a3_p2a1_84_m84":[51],"gm_dk_army_rifleman_g3a3_84_m84":[51],"gm_dk_army_antitank_g3a3_m72a3_84_m84":[51],"gm_dk_army_medic_g3a3_84_m84":[51],"gm_dk_army_marksman_g3a3_84_m84":[51],"gm_dk_army_antiair_g3a3_fim43_84_m84":[51],"gm_dk_army_demolition_g3a4_84_m84":[51],"gm_dk_army_machinegunner_mg3_84_m84":[51]}},
+  v:[
+   {"i":"m_84","n":"M/84","z":"woodland","c":8,"r":{"sl":"gm_dk_army_squadleader_g3a3_p2a1_84_m84","rifle":"gm_dk_army_rifleman_g3a3_84_m84","lat":"gm_dk_army_antitank_g3a3_m72a3_84_m84","medic":"gm_dk_army_medic_g3a3_84_m84","marksman":"gm_dk_army_marksman_g3a3_84_m84","aa":"gm_dk_army_antiair_g3a3_fim43_84_m84","engineer":"gm_dk_army_demolition_g3a4_84_m84","mg":"gm_dk_army_machinegunner_mg3_84_m84","tl":"gm_dk_army_squadleader_g3a3_p2a1_84_m84","officer":"gm_dk_army_squadleader_g3a3_p2a1_84_m84","ar":"gm_dk_army_machinegunner_mg3_84_m84","sniper":"gm_dk_army_marksman_g3a3_84_m84","gl":"gm_dk_army_rifleman_g3a3_84_m84"}},
+   {"i":"winter","n":"Winter","z":"winter","c":8,"r":{"sl":"gm_dk_army_squadleader_g3a3_p2a1_84_win","rifle":"gm_dk_army_rifleman_g3a3_84_win","lat":"gm_dk_army_antitank_g3a3_m72a3_84_win","medic":"gm_dk_army_medic_g3a3_84_win","marksman":"gm_dk_army_marksman_g3a3_84_win","aa":"gm_dk_army_antiair_g3a3_fim43_84_win","engineer":"gm_dk_army_demolition_g3a4_84_win","mg":"gm_dk_army_machinegunner_mg3_84_win","tl":"gm_dk_army_squadleader_g3a3_p2a1_84_win","officer":"gm_dk_army_squadleader_g3a3_p2a1_84_win","ar":"gm_dk_army_machinegunner_mg3_84_win","sniper":"gm_dk_army_marksman_g3a3_84_win","gl":"gm_dk_army_rifleman_g3a3_84_win"}}
+  ],
+  a:{"gm_dk_army_squadleader_g3a3_p2a1_84_m84":[51],"gm_dk_army_rifleman_g3a3_84_m84":[51],"gm_dk_army_antitank_g3a3_m72a3_84_m84":[51],"gm_dk_army_medic_g3a3_84_m84":[51],"gm_dk_army_marksman_g3a3_84_m84":[51],"gm_dk_army_antiair_g3a3_fim43_84_m84":[51],"gm_dk_army_demolition_g3a4_84_m84":[51],"gm_dk_army_machinegunner_mg3_84_m84":[51],"gm_dk_army_squadleader_g3a3_p2a1_84_win":[51],"gm_dk_army_rifleman_g3a3_84_win":[51],"gm_dk_army_antitank_g3a3_m72a3_84_win":[51],"gm_dk_army_medic_g3a3_84_win":[51],"gm_dk_army_marksman_g3a3_84_win":[51],"gm_dk_army_antiair_g3a3_fim43_84_win":[51],"gm_dk_army_demolition_g3a4_84_win":[51],"gm_dk_army_machinegunner_mg3_84_win":[51]}},
  {k:"WEST|gm_fc_ge",s:"West",n:"Bundeswehr",t:"Bundeswehr",m:"gm",c:10,
-  r:{"sl":"gm_ge_army_squadleader_g3a3_p2a1_80_ols","rifle":"gm_ge_army_rifleman_g3a3_80_ols","gl":"gm_ge_army_grenadier_g3a3_80_ols","lat":"gm_ge_army_antitank_g36a1_pzf3_90_flk","medic":"gm_ge_army_medic_g3a3_80_ols","marksman":"gm_ge_army_marksman_g3a3_80_ols","aa":"gm_ge_army_antiair_g3a3_fim43_80_ols","officer":"gm_ge_army_officer_p1_80_oli","engineer":"gm_ge_army_engineer_g3a4_80_ols","mg":"gm_ge_army_machinegunner_mg3_80_ols","tl":"gm_ge_army_squadleader_g3a3_p2a1_80_ols","ar":"gm_ge_army_machinegunner_mg3_80_ols","sniper":"gm_ge_army_marksman_g3a3_80_ols"},
-  a:{"gm_ge_army_squadleader_g3a3_p2a1_80_ols":[52],"gm_ge_army_rifleman_g3a3_80_ols":[52],"gm_ge_army_grenadier_g3a3_80_ols":[52],"gm_ge_army_antitank_g36a1_pzf3_90_flk":[52],"gm_ge_army_medic_g3a3_80_ols":[52],"gm_ge_army_marksman_g3a3_80_ols":[52],"gm_ge_army_antiair_g3a3_fim43_80_ols":[52],"gm_ge_army_officer_p1_80_oli":[52],"gm_ge_army_engineer_g3a4_80_ols":[52],"gm_ge_army_machinegunner_mg3_80_ols":[52]}},
+  r:{"sl":"gm_ge_army_squadleader_g36a1_p2a1_90_flk","rifle":"gm_ge_army_rifleman_g36a1_90_flk","gl":"gm_ge_army_grenadier_hk69a1_90_flk","lat":"gm_ge_army_antitank_g36a1_pzf3_90_flk","medic":"gm_ge_army_medic_g36a1_90_flk","marksman":"gm_ge_army_marksman_g3a3_90_flk","aa":"gm_ge_army_antiair_g36a1_fim43_90_flk","officer":"gm_ge_army_officer_p1_90_flk","engineer":"gm_ge_army_engineer_g36a1_90_flk","mg":"gm_ge_army_machinegunner_mg3_90_flk","tl":"gm_ge_army_squadleader_g36a1_p2a1_90_flk","ar":"gm_ge_army_machinegunner_mg3_90_flk","sniper":"gm_ge_army_marksman_g3a3_90_flk"},
+  v:[
+   {"i":"flecktarn","n":"Flecktarn","z":"woodland","c":10,"r":{"sl":"gm_ge_army_squadleader_g36a1_p2a1_90_flk","rifle":"gm_ge_army_rifleman_g36a1_90_flk","gl":"gm_ge_army_grenadier_hk69a1_90_flk","lat":"gm_ge_army_antitank_g36a1_pzf3_90_flk","medic":"gm_ge_army_medic_g36a1_90_flk","marksman":"gm_ge_army_marksman_g3a3_90_flk","aa":"gm_ge_army_antiair_g36a1_fim43_90_flk","officer":"gm_ge_army_officer_p1_90_flk","engineer":"gm_ge_army_engineer_g36a1_90_flk","mg":"gm_ge_army_machinegunner_mg3_90_flk","tl":"gm_ge_army_squadleader_g36a1_p2a1_90_flk","ar":"gm_ge_army_machinegunner_mg3_90_flk","sniper":"gm_ge_army_marksman_g3a3_90_flk"}},
+   {"i":"olive","n":"Olive","z":null,"c":10,"r":{"sl":"gm_ge_army_squadleader_g3a3_p2a1_80_ols","rifle":"gm_ge_army_rifleman_g3a3_80_ols","gl":"gm_ge_army_grenadier_g3a3_80_ols","lat":"gm_ge_army_antitank_g3a3_milan_80_ols","medic":"gm_ge_army_medic_g3a3_80_ols","marksman":"gm_ge_army_marksman_g3a3_80_ols","aa":"gm_ge_army_antiair_g3a3_fim43_80_ols","officer":"gm_ge_army_officer_p1_80_oli","engineer":"gm_ge_army_engineer_g3a4_80_ols","mg":"gm_ge_army_machinegunner_mg3_80_ols","tl":"gm_ge_army_squadleader_g3a3_p2a1_80_ols","ar":"gm_ge_army_machinegunner_mg3_80_ols","sniper":"gm_ge_army_marksman_g3a3_80_ols"}},
+   {"i":"woodland","n":"Woodland","z":"woodland","c":8,"r":{"sl":"gm_ge_army_sf_squadleader_mp5sd3_p2a1_80_wdl","rifle":"gm_ge_army_sf_rifleman_g3a4_80_wdl","gl":"gm_ge_army_sf_grenadier_hk69a1_80_wdl","lat":"gm_ge_army_sf_antitank_mp5a2_pzf84_80_wdl","marksman":"gm_ge_army_sf_marksman_g3a3_80_wdl","aa":"gm_ge_army_sf_antiair_mp5a3_fim43_80_wdl","engineer":"gm_ge_army_sf_demolition_mp5a2_80_wdl","mg":"gm_ge_army_sf_machinegunner_g8a2_80_wdl","tl":"gm_ge_army_sf_squadleader_mp5sd3_p2a1_80_wdl","officer":"gm_ge_army_sf_squadleader_mp5sd3_p2a1_80_wdl","ar":"gm_ge_army_sf_machinegunner_g8a2_80_wdl","sniper":"gm_ge_army_sf_marksman_g3a3_80_wdl","medic":"gm_ge_army_sf_rifleman_g3a4_80_wdl"}},
+   {"i":"winter","n":"Winter","z":"winter","c":10,"r":{"sl":"gm_ge_army_squadleader_g36a1_p2a1_90_win","rifle":"gm_ge_army_rifleman_g36a1_90_win","gl":"gm_ge_army_grenadier_hk69a1_90_win","lat":"gm_ge_army_antitank_g36a1_pzf3_90_win","medic":"gm_ge_army_medic_g36a1_90_win","marksman":"gm_ge_army_marksman_g3a3_90_win","aa":"gm_ge_army_antiair_g36a1_fim43_90_win","officer":"gm_ge_army_officer_p1_90_win","engineer":"gm_ge_army_engineer_g36a1_90_win","mg":"gm_ge_army_machinegunner_mg3_90_win","tl":"gm_ge_army_squadleader_g36a1_p2a1_90_win","ar":"gm_ge_army_machinegunner_mg3_90_win","sniper":"gm_ge_army_marksman_g3a3_90_win"}}
+  ],
+  a:{"gm_ge_army_squadleader_g36a1_p2a1_90_flk":[52],"gm_ge_army_rifleman_g36a1_90_flk":[52],"gm_ge_army_grenadier_hk69a1_90_flk":[52],"gm_ge_army_antitank_g36a1_pzf3_90_flk":[52],"gm_ge_army_medic_g36a1_90_flk":[52],"gm_ge_army_marksman_g3a3_90_flk":[52],"gm_ge_army_antiair_g36a1_fim43_90_flk":[52],"gm_ge_army_officer_p1_90_flk":[52],"gm_ge_army_engineer_g36a1_90_flk":[52],"gm_ge_army_machinegunner_mg3_90_flk":[52],"gm_ge_army_squadleader_g3a3_p2a1_80_ols":[52],"gm_ge_army_rifleman_g3a3_80_ols":[52],"gm_ge_army_grenadier_g3a3_80_ols":[52],"gm_ge_army_antitank_g3a3_milan_80_ols":[52],"gm_ge_army_medic_g3a3_80_ols":[52],"gm_ge_army_marksman_g3a3_80_ols":[52],"gm_ge_army_antiair_g3a3_fim43_80_ols":[52],"gm_ge_army_officer_p1_80_oli":[52],"gm_ge_army_engineer_g3a4_80_ols":[52],"gm_ge_army_machinegunner_mg3_80_ols":[52],"gm_ge_army_sf_squadleader_mp5sd3_p2a1_80_wdl":[52],"gm_ge_army_sf_rifleman_g3a4_80_wdl":[52],"gm_ge_army_sf_grenadier_hk69a1_80_wdl":[52],"gm_ge_army_sf_antitank_mp5a2_pzf84_80_wdl":[52],"gm_ge_army_sf_marksman_g3a3_80_wdl":[52],"gm_ge_army_sf_antiair_mp5a3_fim43_80_wdl":[52],"gm_ge_army_sf_demolition_mp5a2_80_wdl":[52],"gm_ge_army_sf_machinegunner_g8a2_80_wdl":[52],"gm_ge_army_squadleader_g36a1_p2a1_90_win":[52],"gm_ge_army_rifleman_g36a1_90_win":[52],"gm_ge_army_grenadier_hk69a1_90_win":[52],"gm_ge_army_antitank_g36a1_pzf3_90_win":[52],"gm_ge_army_medic_g36a1_90_win":[52],"gm_ge_army_marksman_g3a3_90_win":[52],"gm_ge_army_antiair_g36a1_fim43_90_win":[52],"gm_ge_army_officer_p1_90_win":[52],"gm_ge_army_engineer_g36a1_90_win":[52],"gm_ge_army_machinegunner_mg3_90_win":[52]}},
  {k:"WEST|gm_fc_ge_bgs",s:"West",n:"Bundesgrenzschutz",t:"Bundesgrenzschutz",m:"gm",c:7,
   r:{"sl":"gm_ge_bgs_sf_squadleader_mp5a2_80_blk","rifle":"gm_ge_bgs_rifleman_mp5a2_80_smp","gl":"gm_ge_bgs_sf_grenadier_hk69a1_80_blk","marksman":"gm_ge_bgs_sf_marksman_psg1_80_blk","officer":"gm_ge_bgs_officer_80_grn","engineer":"gm_ge_bgs_sf_demolition_mp5a2_80_blk","mg":"gm_ge_bgs_machinegunner_mg3_80_smp","tl":"gm_ge_bgs_sf_squadleader_mp5a2_80_blk","ar":"gm_ge_bgs_machinegunner_mg3_80_smp","sniper":"gm_ge_bgs_sf_marksman_psg1_80_blk","medic":"gm_ge_bgs_rifleman_mp5a2_80_smp"},
   a:{"gm_ge_bgs_sf_squadleader_mp5a2_80_blk":[52],"gm_ge_bgs_rifleman_mp5a2_80_smp":[52],"gm_ge_bgs_sf_grenadier_hk69a1_80_blk":[52],"gm_ge_bgs_sf_marksman_psg1_80_blk":[52],"gm_ge_bgs_officer_80_grn":[52],"gm_ge_bgs_sf_demolition_mp5a2_80_blk":[52],"gm_ge_bgs_machinegunner_mg3_80_smp":[52]}},
@@ -2844,6 +2932,10 @@ function anchorsFor(world, kind){
  * FACTION_DATA is generated; this indexes it by key and resolves the per-classname
  * addon requirements. The roster interface the generator consumes is unchanged:
  * `fac.roster[role] || fac.roster.rifle`.
+ *
+ * A faction that ships its squad in several uniforms carries `variants`: one complete
+ * roster per camo, default first. `roster` is always the default's, so a squad never
+ * mixes camo even before a variant is chosen.
  */
 var FACTIONS = {};
 (function(){
@@ -2851,10 +2943,37 @@ var FACTIONS = {};
     var f = FACTION_DATA[i];
     FACTIONS[f.k] = {
       key: f.k, label: f.n, side: f.s, tag: f.t,
-      mod: f.m, coverage: f.c, roster: f.r, slots: f.p || null, addonsOf: f.a
+      mod: f.m, coverage: f.c, roster: f.r, slots: f.p || null, addonsOf: f.a,
+      variants: f.v ? f.v.map(function(v){
+        return { id: v.i, label: v.n, climate: v.z, coverage: v.c, roster: v.r };
+      }) : null
     };
   }
 })();
+
+/*
+ * The camo variant to field. An explicit variant id wins; "auto" (or anything unknown)
+ * takes the first variant whose climate matches the world's, else the default. Null for
+ * a faction with a single uniform.
+ */
+function pickVariant(fac, camo, worldName){
+  if (!fac || !fac.variants) return null;
+  var vs = fac.variants, i;
+  for (i=0; i<vs.length; i++) if (vs[i].id === camo) return vs[i];
+  var w = worldName ? worldByName(worldName) : null;
+  if (w) for (i=0; i<vs.length; i++) if (vs[i].climate === w.z) return vs[i];
+  return vs[0];
+}
+
+/* A view of `fac` fielding one variant. Everything downstream — rollPlan, slotClass,
+ * addonsFor — reads `roster`, and `addonsOf` already spans every variant. */
+function withCamo(fac, variant){
+  var out = {};
+  for (var k in fac) if (Object.prototype.hasOwnProperty.call(fac, k)) out[k] = fac[k];
+  out.camo = variant ? { id: variant.id, label: variant.label } : null;
+  if (variant){ out.roster = variant.roster; out.coverage = variant.coverage; }
+  return out;
+}
 
 /* Addon classnames required by a set of emitted classnames. Compat entries (ace_*,
  * cba_*) are already stripped at build time — they are patches applied to units, not
@@ -3081,8 +3200,10 @@ function slugify(s){
 function rollPlan(cfg){
   var rnd  = mkRnd(cfg.seed);
   var op   = OPS[cfg.opKey];
-  var fac  = FACTIONS[cfg.factionKey];
-  var pfac = FACTIONS[cfg.playerFactionKey] || fac;
+  var base = FACTIONS[cfg.factionKey];
+  var pbase = FACTIONS[cfg.playerFactionKey] || base;
+  var fac  = withCamo(base, pickVariant(base, cfg.camo, cfg.world));
+  var pfac = withCamo(pbase, pickVariant(pbase, cfg.playerCamo, cfg.world));
   var str  = STRENGTH[cfg.strength];
   var cx   = cfg.x, cy = cfg.y;
 
@@ -3812,7 +3933,8 @@ if (typeof module !== "undefined" && module.exports){
                      rollPlan:rollPlan, buildSQM:buildSQM, gridRef:gridRef,
                      worldByName:worldByName, anchorsFor:anchorsFor,
                      addonsFor:addonsFor, modsFor:modsFor, modIdFor:modIdFor,
-                     slotClass:slotClass, REINF_ROLES:REINF_ROLES, SIDE_TRIGGER:SIDE_TRIGGER };
+                     slotClass:slotClass, REINF_ROLES:REINF_ROLES, SIDE_TRIGGER:SIDE_TRIGGER,
+                     pickVariant:pickVariant, withCamo:withCamo };
 }
 
 /* ===================== UI ===================== */
@@ -4123,11 +4245,43 @@ cv.addEventListener("pointerup",   function(){ dragging = false; });
 window.addEventListener("resize", drawMap);
 
 /* --- wiring --- */
+/*
+ * Rebuild a camo picker when its faction changes, resetting it to auto. Hidden for a
+ * faction with a single uniform — there is nothing to choose.
+ */
+function syncCamo(sel, field, factionKey){
+  if (sel.dataset.fac === factionKey) return;
+  sel.dataset.fac = factionKey;
+  var fac = FACTIONS[factionKey];
+  sel.innerHTML = "";
+  var auto = document.createElement("option");
+  auto.value = "auto"; auto.textContent = "Auto \u2014 match the map";
+  sel.appendChild(auto);
+  (fac && fac.variants || []).forEach(function(v){
+    var o = document.createElement("option");
+    o.value = v.id;
+    o.textContent = v.label + (v.coverage < 13 ? "  " + v.coverage + "/13" : "");
+    sel.appendChild(o);
+  });
+  sel.value = "auto";
+  $(field).hidden = !(fac && fac.variants);
+}
+
+function camoNote(sel, fac){
+  if (!fac.camo) return "\u2014";
+  return (sel.value === "auto" ? "auto \u2192 " : "") + fac.camo.label;
+}
+
 function readInputs(){
   cfg.seed        = parseInt($("seed").value, 10) || 1;
   cfg.opKey       = $("op").value;
   cfg.factionKey  = $("faction").value;
   cfg.playerFactionKey = $("pfaction").value;
+  syncCamo($("camo"), "camoField", cfg.factionKey);
+  syncCamo($("pcamo"), "pcamoField", cfg.playerFactionKey);
+  cfg.camo        = $("camo").value;
+  cfg.playerCamo  = $("pcamo").value;
+  cfg.world       = world.w;
   cfg.strength    = parseInt($("strength").value,10);
   cfg.skill       = parseFloat($("skill").value);
   cfg.patrolRadius= parseInt($("patrol").value,10);
@@ -4161,8 +4315,6 @@ function regenerate(){
   $("vInsBrg").textContent    = cfg.insBrg + "\u00B0";
   $("vSquad").textContent     = cfg.squad;
   $("vObjectives").textContent= cfg.objectives;
-  $("vFaction").textContent   = coverageNote(FACTIONS[cfg.factionKey]);
-  $("vPFaction").textContent  = coverageNote(FACTIONS[cfg.playerFactionKey]);
   $("reinfOpts").hidden       = !cfg.reinforce;
   $("vReinfGroups").textContent = cfg.reinfGroups;
   $("vReinfDelay").textContent  = fmtDelay(cfg.reinfDelay);
@@ -4170,6 +4322,12 @@ function regenerate(){
 
   plan = rollPlan(cfg);
   sqmText = buildSQM(plan, cfg);
+
+  /* Coverage is the fielded variant's, which can be thinner than the faction default. */
+  $("vFaction").textContent   = coverageNote(plan.fac);
+  $("vPFaction").textContent  = coverageNote(plan.pfac);
+  $("vCamo").textContent      = camoNote($("camo"), plan.fac);
+  $("vPCamo").textContent     = camoNote($("pcamo"), plan.pfac);
 
   $("rGrid").textContent  = gridRef(cfg.x, cfg.y);
   $("rPos").textContent   = Math.round(cfg.x) + " / " + Math.round(cfg.y);
@@ -4258,7 +4416,7 @@ function renderMods(){
 }
 
 /* controls */
-["op","faction","pfaction","strength","skill","patrol","insDist","insBrg","squad","objectives",
+["op","faction","pfaction","camo","pcamo","strength","skill","patrol","insDist","insBrg","squad","objectives",
  "waypoints","reinforce","reinfGroups","reinfDelay","reinfDist","zeus","fhq","mname","author","hour","weather","seed"].forEach(function(k){
   $(k).addEventListener("input", regenerate);
   $(k).addEventListener("change", regenerate);

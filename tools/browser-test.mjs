@@ -130,6 +130,40 @@ ok(sog.addons.some((a) => a.startsWith("CUP_")), "declares the CUP addon for the
 ok(sog.modRows.some((r) => r.includes("S.O.G.")), "mod readout names S.O.G. Prairie Fire");
 ok(sog.modRows.some((r) => r.includes("CUP")), "mod readout names CUP");
 
+/* ---- camo: one uniform per faction, auto follows the map, a pick overrides it ---- */
+const camo = () => page.evaluate(() => ({
+  hidden: document.querySelector("#camoField").hidden,
+  options: [...document.querySelectorAll("#camo option")].map((o) => o.value),
+  value: document.querySelector("#camo").value,
+  note: document.querySelector("#vCamo").textContent,
+  /* Garrison units only: the player block comes first and belongs to the other faction. */
+  types: [...new Set((document.querySelector("#sqm").value.match(/type="CUP_O_RUS_M_[A-Za-z0-9_]+"/g) || [])
+    .map((s) => s.slice(6, -1)))],
+}));
+await page.selectOption("#faction", "EAST|OPF_F");
+await page.waitForTimeout(120);
+ok((await camo()).hidden, "camo picker is hidden for a single-uniform faction");
+
+await selectWorld("Chernarus (Winter)");
+await page.selectOption("#faction", "EAST|CUP_O_RUS_M");
+await page.waitForTimeout(150);
+const cw = await camo();
+ok(!cw.hidden && cw.options.length > 2, `camo picker offers Russian Army (Modern)'s uniforms (got ${cw.options.length})`);
+ok(cw.value === "auto" && /Winter/.test(cw.note), `auto picks winter camo on Chernarus (Winter) (got ${cw.note})`);
+ok(cw.types.length > 0 && cw.types.every((t) => t.endsWith("_Winter")),
+  `every garrison unit is in winter camo (got ${cw.types.find((t) => !t.endsWith("_Winter"))})`);
+
+await selectWorld("Takistan");
+const tk = await camo();
+ok(tk.types.length > 0 && tk.types.every((t) => t.endsWith("_VKPO_Desert")),
+  `switching to Takistan re-dresses the garrison in desert camo (got ${tk.note})`);
+
+await page.selectOption("#camo", "ratnik_autumn");
+await page.waitForTimeout(120);
+const picked = await camo();
+ok(picked.types.length > 0 && picked.types.every((t) => t.endsWith("_Ratnik_Autumn")),
+  `an explicit camo pick overrides the map (got ${picked.types.find((t) => !t.endsWith("_Ratnik_Autumn"))})`);
+
 /* ---- a world with no hills must not claim a hill filter ---- */
 await selectWorld("SPEX_Lingevres");
 await page.selectOption("#anchorKind", "hill");

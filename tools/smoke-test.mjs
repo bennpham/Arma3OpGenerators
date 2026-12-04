@@ -274,6 +274,89 @@ group("rosters resolve every role an op template asks for", () => {
   }
 });
 
+group("camo variants never mix uniforms", () => {
+  const needed = new Set(["rifle"]);
+  for (const op of Object.values(G.OPS)) for (const g of op.groups) for (const r of g.roles) needed.add(r);
+  for (const r of G.REINF_ROLES) needed.add(r);
+  for (const s of G.PLAYER_SLOTS) needed.add(s.role);
+
+  const withVariants = Object.entries(G.FACTIONS).filter(([, f]) => f.variants);
+  ok(withVariants.length >= 10, `at least 10 factions offer a camo choice (got ${withVariants.length})`);
+
+  let n = 0;
+  for (const [key, fac] of withVariants) {
+    ok(fac.variants.length >= 2, `${key}: a camo choice has at least two variants`);
+    eq(JSON.stringify(fac.roster), JSON.stringify(fac.variants[0].roster),
+      `${key}: the default roster is the first variant's`);
+
+    const ids = new Set(fac.variants.map((v) => v.id));
+    eq(ids.size, fac.variants.length, `${key}: variant ids are unique`);
+
+    /* A classname belongs to exactly one uniform; one appearing in two variants means a
+     * camo token was missed and the split is not a real split. */
+    const owner = new Map();
+    for (const v of fac.variants) {
+      for (const cls of new Set(Object.values(v.roster))) {
+        ok(!owner.has(cls), `${key}: ${cls} is in both ${owner.get(cls)} and ${v.label}`);
+        owner.set(cls, v.label);
+        ok(Array.isArray(fac.addonsOf[cls]), `${key}/${v.id}: addons known for ${cls}`);
+      }
+      for (const role of needed) {
+        const cls = v.roster[role] || v.roster.rifle;
+        ok(typeof cls === "string" && cls.length > 0, `${key}/${v.id}: role "${role}" resolves`);
+      }
+    }
+
+    /* Field each variant on both sides; every emitted unit must come from that variant. */
+    for (const v of fac.variants) {
+      const cfg = { ...DEFAULT_CFG, factionKey: key, camo: v.id, playerFactionKey: key,
+        playerCamo: v.id, squad: 16, reinforce: true, reinfGroups: 2, reinfDelay: 60,
+        reinfDist: 800, opKey: "patrol_base", strength: 3, seed: 7000 + n++ };
+      const plan = G.rollPlan(cfg);
+      eq(plan.fac.camo && plan.fac.camo.id, v.id, `${key}/${v.id}: plan fields the chosen variant`);
+      const sqm = G.buildSQM(plan, cfg);
+      const mine = new Set(Object.values(v.roster));
+      const stray = [...new Set([...sqm.matchAll(/type="([A-Za-z0-9_]+)"/g)].map((m) => m[1]))]
+        .filter((c) => owner.has(c) && !mine.has(c));
+      eq(stray.length, 0, `${key}/${v.id}: no unit from another camo${stray.length ? ` — ${stray[0]}` : ""}`);
+      eq(plan.unresolvedAddons.length, 0, `${key}/${v.id}: every emitted classname resolved its addons`);
+      if (n % 5 === 0) checkStructure(sqm, `${key}/${v.id}`);
+    }
+  }
+
+  /* "Auto" follows the map. Russian Army (Modern) is the reported case. */
+  const rus = G.FACTIONS["EAST|CUP_O_RUS_M"];
+  ok(rus && rus.variants, "Russian Army (Modern) offers a camo choice");
+  if (rus && rus.variants) {
+    const at = (world) => G.pickVariant(rus, "auto", world);
+    eq(at("Chernarus_Winter").climate, "winter", "auto picks winter camo on Chernarus (Winter)");
+    eq(at("Takistan").climate, "arid", "auto picks desert camo on Takistan");
+    eq(at("Chernarus_Summer").climate, "woodland", "auto picks woodland camo on Chernarus (Summer)");
+    eq(at("Altis").id, rus.variants[0].id, "auto falls back to the default on a Mediterranean map");
+    eq(at(undefined).id, rus.variants[0].id, "auto with no world falls back to the default");
+    eq(G.pickVariant(rus, "vkpo_winter", "Takistan").id, "vkpo_winter", "an explicit pick beats the map");
+    eq(G.pickVariant(rus, "no_such_camo", "Takistan").climate, "arid", "an unknown pick behaves as auto");
+
+    for (const v of rus.variants) {
+      const suffix = "_" + v.label.replace(/ /g, "_");
+      const off = Object.values(v.roster).filter((c) => !c.endsWith(suffix));
+      eq(off.length, 0, `Russian Army (Modern) ${v.label}: every unit ends in ${suffix}${off.length ? ` — ${off[0]}` : ""}`);
+    }
+  }
+
+  /* The default uniform must suit anywhere: never snow, urban grey or jungle when the
+   * faction has anything else. */
+  for (const [key, fac] of withVariants) {
+    const special = (z) => ["winter", "urban", "tropical"].includes(z);
+    ok(!special(fac.variants[0].climate) || fac.variants.every((v) => special(v.climate)),
+      `${key}: default camo ${fac.variants[0].label} is not a snow/urban/jungle pattern`);
+  }
+
+  ok(G.pickVariant(G.FACTIONS["EAST|OPF_F"], "auto", "Takistan") === null,
+    "a single-uniform faction has no variant to pick");
+  console.log(`  ${withVariants.length} factions, ${n} variants fielded`);
+});
+
 group("addons[] covers every unit classname emitted", () => {
   /* Markers, triggers, Zeus and spectator logics are emitted by the generator itself,
    * not drawn from a faction roster, so their requirements are the hardcoded vanilla
@@ -338,6 +421,8 @@ group("worlds", () => {
   for (const w of G.WORLD_DATA) {
     ok(w.s > 0, `${w.w}: has a positive map size`);
     ok(w.l.length > 0, `${w.w}: has at least one anchor`);
+    ok(["woodland", "winter", "arid", "tropical", "mediterranean"].includes(w.z),
+      `${w.w}: has a known climate (got ${w.z})`);
 
     /* A location outside the map size lands off-canvas with no error, so this is the
      * assertion that catches a world whose reported mapSize under-reads its own data. */

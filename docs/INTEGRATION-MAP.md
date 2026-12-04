@@ -16,10 +16,10 @@ inside `op-generator.html`**:
 | Region | Contents |
 |--------|----------|
 | `MOD_TAGS` | Mod bundle labels, authors and urls, keyed by addon-name prefix |
-| `WORLD_DATA` | 56 worlds × 2023 anchors — name, type code, easting, northing, radius |
-| `FACTION_DATA` | 80 factions — Eden side, label, mod, role roster, per-classname addons |
+| `WORLD_DATA` | 56 worlds × 2023 anchors — name, type code, easting, northing, radius; plus a climate (`z`) per world |
+| `FACTION_DATA` | 80 factions — Eden side, label, mod, role roster, per-classname addons; plus one roster per camo (`v`) where a faction ships several uniforms |
 
-Roughly 110 KB inlined, bringing the tool to ~186 KB. `--check` fails if the regions are
+Roughly 175 KB inlined, bringing the tool to ~250 KB. `--check` fails if the regions are
 stale. The regions are emitted one element per line and in a stable order, so a
 re-extraction produces a readable diff rather than one enormous line.
 
@@ -58,6 +58,28 @@ squad filled from the garrison faction's roster. Its triggers call `FHQ_fnc_dete
 read `FHQ_playableUnits`, neither of which is in the dumps or in `mission.sqm` — they come
 from the FHQ mission template the file is dropped into, as the garrison's FHQ task calls do.
 
+### Camo variants
+
+Many mod factions ship the same squad in several uniforms, and the dump has no field
+for that — only the classname says so (`CUP_O_RUS_M_Soldier_SL_VKPO_Winter`). One roster
+inferred over the whole faction picks each role from whichever uniform has the shortest
+classname, so Russian Army (Modern) came out half VKPO Desert, half Gorka EMR.
+
+`tools/build-data.mjs` reads the uniform from classname tokens (`CAMO_TOKENS`), splits the
+faction by it, and infers a full roster per variant. Role fallback stays within a variant.
+Variants below the same 7-of-13 bar are dropped. The faction's own `roster` is the default
+variant's, so a squad is never mixed even if no camo is chosen. The default is the fullest
+roster, with snow, urban and jungle patterns never the default while anything else exists.
+
+The UI's Camo picker defaults to **auto**: `pickVariant` takes the first variant whose
+climate matches the world's (`WORLD_CLIMATE`: winter, arid, tropical, Mediterranean,
+woodland), and falls back to the default. Mediterranean worlds match nothing on
+purpose. `withCamo` swaps the chosen variant's roster into the faction, so
+`rollPlan` and everything after it is unchanged.
+
+Three factions still mix uniforms because no single uniform reaches 7 roles: CTRG,
+Bundesgrenzschutz, and GM's "Unaffiliated". The build warns about each.
+
 ## Gotchas that bit, and must not be reintroduced
 
 These are properties of the data, not of the code. Each one shipped as a bug or nearly did.
@@ -80,6 +102,9 @@ These are properties of the data, not of the code. Each one shipped as a bug or 
   dominant addon, or NATO comes to require Western Sahara.
 - **230 display names are mojibake** — UTF-8 read as Latin-1 at extraction. Labels only;
   classnames are ASCII. Repaired at build time when the round-trip is unambiguous.
+- **A faction is not one uniform.** Infer rosters per camo variant, never across the whole
+  faction, or a squad mixes snow, desert and woodland camo. A new mod's camo tokens must be
+  added to `CAMO_TOKENS`; the build prints each faction's variants so a missed token shows.
 - **Classnames are case-insensitive in game but not in the dump.** The hand-written rosters
   use `O_soldier_LAT_F` where the dump has `O_Soldier_LAT_F`. Look them up case
   insensitively or their addon requirements vanish silently.

@@ -174,6 +174,10 @@ Addon **display** names are also absent; `addons[]` gives classes only.
       (`Officer â€“ Paratrooper`). Classnames are ASCII and unaffected. Repair with a
       `Buffer.from(s,"latin1").toString("utf8")` round-trip, guarded by a validity check.
 - [ ] Filter `side !== "UNKNOWN" && category !== "Other"` before showing units to a user.
+- [ ] A faction is **not one uniform**. `CUP_O_RUS_M` is VKPO Summer/Desert/Winter, Ratnik
+      Summer/Autumn/Winter and Gorka recon, told apart only by classname tokens
+      (`_VKPO_Winter`, `_DES`, `_80_win`). Build a roster per camo variant, or a squad
+      mixes uniforms. `tools/build-data.mjs` keeps the token table (`CAMO_TOKENS`).
 - [ ] `side` is config spelling (`WEST`/`GUER`); `mission.sqm` wants Eden's
       (`"West"`/`"Independent"`). Map explicitly.
 - [ ] `y` is a **northing**, not elevation. There is no `z` in the dump.
